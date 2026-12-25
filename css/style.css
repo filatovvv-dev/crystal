@@ -169,7 +169,6 @@ body:has(.modal[open]) { overflow: hidden; }
 .messengers { margin-top: 1.5rem; }
 .messengers ul { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; font-weight: 600; }
 .footer__legal { font-size: .8rem; padding-bottom: 1rem; }
-.draft { display: inline-block; border: 1px dashed var(--brand); border-radius: var(--radius); background: var(--soft); padding: .2rem .8rem; font-size: .85rem; }
 .prose__actions { margin: 1.6rem 0; }
 .requisites { margin-bottom: .8rem; }
 .requisites dt { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
@@ -195,6 +194,13 @@ body:has(.modal[open]) { overflow: hidden; }
 .contact__links { margin-top: 1.2rem; }
 .dark .contact a:not(.btn) { color: #fff; }
 .dark .contact .form a { color: var(--brand); }
+
+.flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .8rem; }
+.flow span { border: 1.5px solid var(--brand); border-radius: var(--radius); padding: .8rem 1.2rem; font-weight: 600; }
+.flow b { color: var(--brand); font-size: 1.5rem; }
+
+.steps--three { grid-template-columns: repeat(3, 1fr); }
+.steps--four { grid-template-columns: repeat(4, 1fr); }
 
 /* Адаптив */
 @media (max-width: 1024px) {
@@ -224,6 +230,8 @@ body:has(.modal[open]) { overflow: hidden; }
     .hero p { font-size: .98rem; margin-bottom: 1.2rem; }
     .hero__contacts { margin-top: 1rem; }
     .hero__actions .btn { width: 100%; }
+    .flow { flex-direction: column; }
+    .flow b { transform: rotate(90deg); }
     .form { padding: 1.2rem; }
 }
 /* Низкие узкие экраны (например, 320×568): телефон первого экрана виден без прокрутки */
