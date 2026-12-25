@@ -202,12 +202,22 @@ body:has(.modal[open]) { overflow: hidden; }
 .steps--three { grid-template-columns: repeat(3, 1fr); }
 .steps--four { grid-template-columns: repeat(4, 1fr); }
 
+/* О компании */
+.specialists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 960px; margin: 0 auto; }
+.specialist { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem; font-size: .92rem; }
+.specialist img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); margin-bottom: .8rem; }
+.specialist p { margin-top: .4rem; }
+.specialist__exp { color: var(--muted); }
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.3rem; max-width: 960px; margin: 0 auto; }
+.gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.gallery figcaption { margin-top: .4rem; font-size: .88rem; color: var(--muted); }
+
 /* Адаптив */
 @media (max-width: 1024px) {
     .categories, .catalog__grid, .why, .why--four { grid-template-columns: repeat(2, 1fr); }
     .steps { grid-template-columns: repeat(3, 1fr); }
 }
-@media (max-width: 980px) {
+@media (max-width: 1100px) {
     .burger { display: block; }
     .header__phone { margin-left: auto; }
     .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: .5rem 4%; background: #fff; box-shadow: var(--shadow); }
@@ -216,12 +226,14 @@ body:has(.modal[open]) { overflow: hidden; }
 }
 @media (max-width: 860px) {
     .contact, .contacts, .complex, .footer__inner { grid-template-columns: 1fr; }
+    .specialists { grid-template-columns: repeat(2, 1fr); }
     .person--large { max-width: 360px; }
     }
 @media (max-width: 600px) {
     section { padding: 2.8rem 0; }
     .categories, .catalog__grid, .steps, .why, .why--four, .related, .prepare div { grid-template-columns: 1fr; }
     .team { grid-template-columns: repeat(2, 1fr); }
+    .specialists, .gallery { grid-template-columns: 1fr; }
     .header__inner { gap: .5rem; }
     .logo img { width: 110px; height: 48px; }
     .header__phone { font-size: .88rem; }
