@@ -116,7 +116,8 @@
     });
     $("mToForm").addEventListener("click", () => {
         modal.close();
-        $("fType").value = "Интересует объект из каталога";
+        topic = "Объект из каталога";
+        $("fType").value = "";
         $("fMsg").value = `Интересует объект: ${current.title}, ${current.address}, ${fmt(current.price)} ₽`;
         $("contact").scrollIntoView();
         $("fName").focus({ preventScroll: true });
@@ -126,6 +127,9 @@
     const form = $("leadForm");
     const result = $("formResult");
     let letter = "";
+    let topic = "Консультация";
+    document.querySelectorAll('a[href="#contact"]').forEach(a =>
+        a.addEventListener("click", () => { topic = a.dataset.topic || "Консультация"; }));
 
     function check(input, ok) {
         input.closest(".form__group").classList.toggle("has-error", !ok);
@@ -135,19 +139,21 @@
 
     form.addEventListener("submit", e => {
         e.preventDefault();
-        const name = $("fName"), phone = $("fPhone"), agree = $("fAgree");
+        const name = $("fName"), contact = $("fContact"), agree = $("fAgree");
+        const value = contact.value.trim();
         const invalid = [
             [name, name.value.trim().length >= 2],
-            [phone, phone.value.replace(/\D/g, "").length === 11],
+            [contact, /^\S+@\S+\.\S+$/.test(value) || (/^[\d\s()+-]+$/.test(value) && value.replace(/\D/g, "").length >= 10)],
             [agree, agree.checked]
         ].filter(([input, ok]) => !check(input, ok));
         if (invalid.length) { invalid[0][0].focus(); return; }
 
-        const subject = "Заявка с сайта: " + $("fType").value;
+        const subject = "Заявка с сайта: " + topic;
         letter = [
             "Имя: " + name.value.trim(),
-            "Телефон: " + phone.value,
-            "Обращение: " + $("fType").value,
+            "Связаться: " + value,
+            "Тема: " + topic,
+            "Что планирую продать: " + ($("fType").value || "не указано"),
             "Комментарий: " + ($("fMsg").value.trim() || "—"),
             "",
             "Даю согласие на обработку персональных данных (https://kristall-karelia.ru/privacy.html)."
@@ -164,20 +170,6 @@
         navigator.clipboard.writeText(letter).then(
             () => done("Текст скопирован"),
             () => done("Не удалось скопировать"));
-    });
-
-    /* Маска телефона */
-    $("fPhone").addEventListener("input", function () {
-        let d = this.value.replace(/\D/g, "");
-        if (d.startsWith("8")) d = "7" + d.slice(1);
-        if (d && !d.startsWith("7")) d = "7" + d;
-        d = d.slice(0, 11);
-        let out = d ? "+7" : "";
-        if (d.length > 1) out += " (" + d.slice(1, 4);
-        if (d.length > 4) out += ") " + d.slice(4, 7);
-        if (d.length > 7) out += "-" + d.slice(7, 9);
-        if (d.length > 9) out += "-" + d.slice(9, 11);
-        this.value = out;
     });
 
     render();
