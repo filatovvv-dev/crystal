@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Северный Дом — Агентство недвижимости в Петрозаводске | Продажа квартир, домов, участков</title>
+    <meta name="description" content="Агентство недвижимости «Северный Дом» в Петрозаводске. Продажа вторичной недвижимости: квартиры, жилые дома, земельные участки, коммерческая недвижимость.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== Шапка ===== -->
+<header class="header" id="header">
+    <div class="container header__inner">
+        <a href="#" class="logo">
+            <span class="logo__icon">⌂</span>
+            <span class="logo__text">Северный&nbsp;Дом<small>агентство недвижимости · Петрозаводск</small></span>
+        </a>
+        <nav class="nav" id="nav">
+            <a href="#about">О нас</a>
+            <a href="#catalog">Объекты</a>
+            <a href="#services">Услуги</a>
+            <a href="#steps">Как мы работаем</a>
+            <a href="#reviews">Отзывы</a>
+            <a href="#contact">Контакты</a>
+        </nav>
+        <a href="tel:+78142550055" class="header__phone">
+            <span class="header__phone-num">+7 (8142) 55-00-55</span>
+            <span class="header__phone-hint">Ежедневно с 9:00 до 20:00</span>
+        </a>
+        <button class="burger" id="burger" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <!-- ===== Hero ===== -->
+    <section class="hero">
+        <div class="container hero__inner">
+            <h1>Продажа недвижимости в Петрозаводске</h1>
+            <p class="hero__subtitle">Камерное агентство полного цикла. Квартиры, дома, участки и коммерция на вторичном рынке — честно, быстро, по рыночной цене.</p>
+            <div class="hero__stats">
+                <div class="stat"><span class="stat__num">12</span><span class="stat__label">лет на рынке</span></div>
+                <div class="stat"><span class="stat__num">640+</span><span class="stat__label">успешных сделок</span></div>
+                <div class="stat"><span class="stat__num">38</span><span class="stat__label">объектов в продаже</span></div>
+                <div class="stat"><span class="stat__num">21</span><span class="stat__label">день — средняя срок продажи</span></div>
+            </div>
+            <a href="#catalog" class="btn btn--accent">Смотреть объекты</a>
+            <a href="#contact" class="btn btn--ghost">Оценить мою недвижимость</a>
+        </div>
+    </section>
+
+    <!-- ===== Направления ===== -->
+    <section class="categories" id="about">
+        <div class="container">
+            <h2 class="section-title">Что мы продаём</h2>
+            <p class="section-desc">Работаем только со вторичной недвижимостью Петрозаводска и ближайших районов Карелии.</p>
+            <div class="categories__grid">
+                <article class="category-card">
+                    <div class="category-card__img" style="background-image:url('images/flats.svg')"></div>
+                    <h3>Квартиры</h3>
+                    <p>Студии, 1–4-комнатные квартиры в районах: Центр, Кукковка, Голиковка, Зарека, Древлянка, Пески, Соломенное, Октябрьский.</p>
+                    <a href="#catalog" class="category-card__link" data-filter="flat">Квартиры в продаже →</a>
+                </article>
+                <article class="category-card">
+                    <div class="category-card__img" style="background-image:url('images/houses.svg')"></div>
+                    <h3>Жилые дома</h3>
+                    <p>Коттеджи, дачи и деревянные дома с участками в черте города и пригороде: Деревянное, Халла, Нуйявалкъярви, Шуя.</p>
+                    <a href="#catalog" class="category-card__link" data-filter="house">Дома в продаже →</a>
+                </article>
+                <article class="category-card">
+                    <div class="category-card__img" style="background-image:url('images/land.svg')"></div>
+                    <h3>Земельные участки</h3>
+                    <p>Участки ИЖС, СНТ и под коммерческую застройку с подведёнными коммуникациями и без.</p>
+                    <a href="#catalog" class="category-card__link" data-filter="land">Участки в продаже →</a>
+                </article>
+                <article class="category-card">
+                    <div class="category-card__img" style="background-image:url('images/commercial.svg')"></div>
+                    <h3>Коммерческая недвижимость</h3>
+                    <p>Торговые помещения, офисы, склады, свободные назначения и готовые бизнес-площадки.</p>
+                    <a href="#catalog" class="category-card__link" data-filter="commerce">Коммерция в продаже →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Каталог объектов ===== -->
+    <section class="catalog" id="catalog">
+        <div class="container">
+            <h2 class="section-title">Актуальные объекты</h2>
+            <p class="section-desc">Все цены указаны за объект. Юридическая проверка и сопровождение сделки включены.</p>
+
+            <div class="filters" id="filters">
+                <button class="filter-btn is-active" data-type="all">Все</button>
+                <button class="filter-btn" data-type="flat">Квартиры</button>
+                <button class="filter-btn" data-type="house">Дома</button>
+                <button class="filter-btn" data-type="land">Участки</button>
+                <button class="filter-btn" data-type="commerce">Коммерция</button>
+            </div>
+
+            <div class="sort-row">
+                <label for="sortBy">Сортировка:</label>
+                <select id="sortBy">
+                    <option value="default">По умолчанию</option>
+                    <option value="price-asc">Сначала дешевле</option>
+                    <option value="price-desc">Сначала дороже</option>
+                    <option value="area-desc">По площади</option>
+                    <option value="date-desc">Сначала новые</option>
+                </select>
+            </div>
+
+            <div class="catalog__grid" id="catalogGrid"><!-- заполняется из js/data.js --></div>
+            <p class="catalog__empty" id="catalogEmpty" hidden>По выбранным условиям объектов не найдено.</p>
+        </div>
+    </section>
+
+    <!-- ===== Услуги ===== -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Услуги для продавцов</h2>
+            <p class="section-desc">Мы занимаемся только продажей — и делаем это хорошо.</p>
+            <div class="services__grid">
+                <div class="service-card">
+                    <h3>Оценка стоимости</h3>
+                    <p>Аналитическая оценка на основе реальных сделок в конкретном районе Петрозаводска. Бесплатно при заключении договора.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Предпродажная подготовка</h3>
+                    <p>Хоумстейджинг, профессиональные фото и планировки, рекомендации по мелкому ремонту, который окупается при торге.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Реклама объекта</h3>
+                    <p>Размещение на всех площадках, наружная реклама, собственный сайт и база покупателей — в среднем 14 каналов продвижения.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Юридическая проверка</h3>
+                    <p>Проверка истории собственности, обременений, «прописанных» жителей и документов продавца до выхода на сделку.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Торг и переговоры</h3>
+                    <p>Отсекаем «туристов», ведём переговоры с реальными покупателями и защищаем вашу цену.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Сопровождение сделки</h3>
+                    <p>Договор задатка, безопасные расчёты, регистрация перехода права, передача ключей и подписание актов.</p>
+                </div>
+            </div>
+            <p class="services__note">Комиссия агентства — 3% от стоимости объекта, оплачивается по факту регистрации сделки.</p>
+        </div>
+    </section>
+
+    <!-- ===== Этапы ===== -->
+    <section class="steps" id="steps">
+        <div class="container">
+            <h2 class="section-title">Как мы работаем</h2>
+            <ol class="steps__list">
+                <li><span>01</span><h4>Заявка и оценка</h4><p>Выезд агента, анализ документов, расчёт рыночной цены.</p></li>
+                <li><span>02</span><h4>Договор</h4><p>Фиксируем стоимость и план продажи. Без эксклюзивных ловушек.</p></li>
+                <li><span>03</span><h4>Подготовка и реклама</h4><p>Фото, планировки, размещение, показы и отчёт каждую неделю.</p></li>
+                <li><span>04</span><h4>Переговоры и задаток</h4><p>Проверяем покупателя, вносим правки в договор, берём задаток.</p></li>
+                <li><span>05</span><h4>Сделка и деньги</h4><p>Регистрация в Росреестре, безопасные расчёты, вы получаете деньги.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ===== Отзывы ===== -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2 class="section-title">Отзывы клиентов</h2>
+            <div class="reviews__grid">
+                <blockquote class="review-card">
+                    <p>«Продавали двушку на Древлянке. За месяц был показ 19 раз, нашли покупателя выше ожидаемой цены. Отдельное спасибо за проверку документов покупателя».</p>
+                    <footer>— Ирина и Сергей М., продажа квартиры</footer>
+                </blockquote>
+                <blockquote class="review-card">
+                    <p>«Долго не могли продать дом в Деревянном — три других агентства только обещали. Здесь сразу назвали реальную цену и продали за 6 недель».</p>
+                    <footer>— Алексей К., продажа жилого дома</footer>
+                </blockquote>
+                <blockquote class="review-card">
+                    <p>«Купили помещение под кофейню на пр. Ленина через „Северный Дом“. Сделку провели чисто, помогли с рассрочкой от собственника».</p>
+                    <footer>— Наталья В., покупка коммерции</footer>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Форма заявки ===== -->
+    <section class="contact" id="contact">
+        <div class="container contact__inner">
+            <div class="contact__info">
+                <h2 class="section-title section-title--left">Заявка на оценку или подбор</h2>
+                <ul class="contact__list">
+                    <li><strong>Адрес:</strong> г. Петрозаводск, пр. Ленина, 22, офис 301</li>
+                    <li><strong>Телефон:</strong> <a href="tel:+78142550055">+7 (8142) 55-00-55</a></li>
+                    <li><strong>WhatsApp / Telegram:</strong> +7 (921) 455-00-55</li>
+                    <li><strong>E-mail:</strong> <a href="mailto:info@severdom10.ru">info@severdom10.ru</a></li>
+                    <li><strong>Режим работы:</strong> пн–пт 9:00–20:00, сб 10:00–16:00</li>
+                </ul>
+                <p class="contact__hint">Ответим в течение 15 минут в рабочее время. Оценка — бесплатно.</p>
+            </div>
+            <form class="form" id="leadForm" novalidate>
+                <div class="form__group">
+                    <label for="fName">Ваше имя *</label>
+                    <input type="text" id="fName" name="name" required placeholder="Например, Мария">
+                    <span class="form__error">Укажите имя</span>
+                </div>
+                <div class="form__group">
+                    <label for="fPhone">Телефон *</label>
+                    <input type="tel" id="fPhone" name="phone" required placeholder="+7 (___) ___-__-__">
+                    <span class="form__error">Укажите корректный номер телефона</span>
+                </div>
+                <div class="form__group">
+                    <label for="fType">Тип обращения</label>
+                    <select id="fType" name="type">
+                        <option value="sell">Хочу продать объект</option>
+                        <option value="buy">Ищу объект для покупки</option>
+                        <option value="estimate">Нужна оценка стоимости</option>
+                    </select>
+                </div>
+                <div class="form__group">
+                    <label for="fMsg">Комментарий</label>
+                    <textarea id="fMsg" name="message" rows="3" placeholder="Кратко об объекте: адрес, площадь, цена…"></textarea>
+                </div>
+                <button type="submit" class="btn btn--accent btn--full">Отправить заявку</button>
+                <p class="form__policy">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+                <p class="form__success" id="formSuccess" hidden>Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+            </form>
+        </div>
+    </section>
+</main>
+
+<!-- ===== Подвал ===== -->
+<footer class="footer">
+    <div class="container footer__inner">
+        <div>
+            <div class="logo logo--footer">
+                <span class="logo__icon">⌂</span>
+                <span class="logo__text">Северный Дом</span>
+            </div>
+            <p>Агентство недвижимости · Петрозаводск<br>Продажа вторичной недвижимости с 2013 года</p>
+        </div>
+        <div>
+            <h4>Разделы</h4>
+            <a href="#about">О нас</a>
+            <a href="#catalog">Объекты</a>
+            <a href="#services">Услуги</a>
+            <a href="#contact">Контакты</a>
+        </div>
+        <div>
+            <h4>Контакты</h4>
+            <a href="tel:+78142550055">+7 (8142) 55-00-55</a>
+            <a href="mailto:info@severdom10.ru">info@severdom10.ru</a>
+            <p>пр. Ленина, 22, офис 301</p>
+        </div>
+    </div>
+    <div class="container footer__bottom">
+        <p>© 2013–2026 ООО «Северный Дом». Не является публичной офертой. Цены и наличие объектов уточняйте у агента.</p>
+    </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

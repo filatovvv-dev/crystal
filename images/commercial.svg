@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">
+  <rect width="400" height="200" fill="#dce8f2"/>
+  <rect y="165" width="400" height="35" fill="#9aa8b5"/>
+  <rect x="70" y="45" width="260" height="120" fill="#16324f"/>
+  <rect x="85" y="90" width="230" height="75" fill="#e8a33d"/>
+  <rect x="95" y="100" width="60" height="55" fill="#bfe0ef"/>
+  <rect x="165" y="100" width="60" height="55" fill="#bfe0ef"/>
+  <rect x="235" y="100" width="50" height="55" fill="#8fb6cc"/>
+  <rect x="100" y="55" width="200" height="26" rx="6" fill="#fff"/>
+  <text x="200" y="74" font-family="Arial" font-size="17" font-weight="bold" fill="#16324f" text-anchor="middle">ОФИС · ТОРГОВЛЯ</text>
+  <circle cx="45" cy="40" r="16" fill="#f3c969"/>
+</svg>
