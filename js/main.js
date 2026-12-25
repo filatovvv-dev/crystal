@@ -1,212 +1,184 @@
-/* ============ Логика сайта «Северный Дом» ============ */
+/* ============ Логика сайта агентства «Кристалл» ============ */
 (function () {
     "use strict";
 
-    /* ---------- Форматирование цены ---------- */
-    function fmtPrice(n) {
-        return n.toLocaleString("ru-RU") + " ₽";
+    const EMAIL = "mail@kristall-karelia.ru";
+    const $ = id => document.getElementById(id);
+
+    /* ---------- Меню ---------- */
+    const burger = $("burger");
+    const nav = $("nav");
+    function toggleMenu(open) {
+        burger.classList.toggle("is-open", open);
+        nav.classList.toggle("is-open", open);
+        burger.setAttribute("aria-expanded", String(open));
     }
-    function pricePerSqm(o) {
-        if (!o.area || o.type === "land") return "";
-        return Math.round(o.price / o.area).toLocaleString("ru-RU") + " ₽/м²";
-    }
+    burger.addEventListener("click", () => toggleMenu(!nav.classList.contains("is-open")));
+    nav.addEventListener("click", e => { if (e.target.closest("a")) toggleMenu(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") toggleMenu(false); });
 
-    /* ---------- Состояние каталога ---------- */
-    let currentFilter = "all";
-    let currentSort = "default";
+    $("year").textContent = new Date().getFullYear();
 
-    const grid = document.getElementById("catalogGrid");
-    const emptyMsg = document.getElementById("catalogEmpty");
+    /* На остальных страницах каталога и формы нет */
+    const grid = $("catalogGrid");
+    if (!grid) return;
 
-    /* Фоновые плейсхолдеры вместо фото (SVG data-uri) */
-    const BG = {
-        flat: "url('images/flats.svg')",
-        house: "url('images/houses.svg')",
-        land: "url('images/land.svg')",
-        commerce: "url('images/commercial.svg')"
+    /* ---------- Каталог ---------- */
+    const PLACEHOLDER = {
+        flat: "images/flats.svg",
+        house: "images/houses.svg",
+        land: "images/land.svg",
+        commerce: "images/commercial.svg"
+    };
+    const state = { type: "all", district: "", maxPrice: 0, sort: "date-desc" };
+
+    const fmt = n => n.toLocaleString("ru-RU");
+    const unitPrice = o => fmt(Math.round(o.price / o.area)) + (o.type === "land" ? " ₽ за сотку" : " ₽/м²");
+    const photos = o => (o.photos && o.photos.length ? o.photos : [PLACEHOLDER[o.type]]);
+    const comparators = {
+        "date-desc": (a, b) => b.dateAdded.localeCompare(a.dateAdded),
+        "price-asc": (a, b) => a.price - b.price,
+        "price-desc": (a, b) => b.price - a.price
     };
 
-    function getVisible() {
-        let list = OBJECTS.filter(o => currentFilter === "all" || o.type === currentFilter);
-        switch (currentSort) {
-            case "price-asc":  list = [...list].sort((a, b) => a.price - b.price); break;
-            case "price-desc": list = [...list].sort((a, b) => b.price - a.price); break;
-            case "area-desc":  list = [...list].sort((a, b) => b.area - a.area); break;
-            case "date-desc":  list = [...list].sort((a, b) => b.dateAdded.localeCompare(a.dateAdded)); break;
-        }
-        return list;
-    }
+    function render() {
+        const list = OBJECTS
+            .filter(o => (state.type === "all" || o.type === state.type) &&
+                         (!state.district || o.district === state.district) &&
+                         (!state.maxPrice || o.price <= state.maxPrice))
+            .sort(comparators[state.sort]);
 
-    function renderCatalog() {
-        const list = getVisible();
         grid.innerHTML = list.map(o => `
-            <article class="item-card" data-id="${o.id}">
-                <div class="item-card__media" style="background-image:${BG[o.type]}">
-                    ${o.badge ? `<span class="badge ${o.badge === "Новое" ? "badge--new" : ""}">${o.badge}</span>` : ""}
+            <article class="item-card">
+                <div class="item-card__media">
+                    <img src="${photos(o)[0]}" alt="${o.photos ? o.title : ""}" loading="lazy">
+                    ${DEMO_MODE ? '<span class="badge">Пример</span>' : ""}
                 </div>
                 <div class="item-card__body">
-                    <div class="item-card__price">${fmtPrice(o.price)}</div>
-                    <div class="item-card__psn">${pricePerSqm(o)} · ${TYPE_LABELS[o.type]}</div>
-                    <h3 class="item-card__title">${o.title}</h3>
-                    <p class="item-card__addr">📍 ${o.address}</p>
-                    <div class="item-card__params">
-                        ${o.params.slice(0, 3).map(p => `<span class="param">${p}</span>`).join("")}
-                    </div>
-                    <button class="item-card__btn" data-open="${o.id}">Подробнее и контакты агента</button>
+                    <p class="item-card__price">${fmt(o.price)} ₽</p>
+                    <p class="item-card__unit">${unitPrice(o)}</p>
+                    <h3>${o.title}</h3>
+                    <p class="item-card__addr">${o.address}</p>
+                    <ul class="params">${o.params.slice(0, 3).map(p => `<li>${p}</li>`).join("")}</ul>
+                    <button type="button" class="link-btn" data-open="${o.id}">Подробнее<span class="sr-only">: ${o.title}</span></button>
                 </div>
-            </article>
-        `).join("");
-        emptyMsg.hidden = list.length > 0;
+            </article>`).join("");
+        $("catalogEmpty").hidden = list.length > 0;
     }
 
-    /* ---------- Фильтры ---------- */
-    document.getElementById("filters").addEventListener("click", e => {
-        const btn = e.target.closest(".filter-btn");
-        if (!btn) return;
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        currentFilter = btn.dataset.type;
-        renderCatalog();
-    });
-
-    /* Быстрые ссылки из блока «Что мы продаём» */
-    document.querySelectorAll(".category-card__link").forEach(link => {
-        link.addEventListener("click", () => {
-            const t = link.dataset.filter;
-            const target = document.querySelector(`.filter-btn[data-type="${t}"]`);
-            if (target) target.click();
+    function setType(type) {
+        state.type = type;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+            const active = b.dataset.type === type;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
         });
-    });
-
-    /* ---------- Сортировка ---------- */
-    document.getElementById("sortBy").addEventListener("change", e => {
-        currentSort = e.target.value;
-        renderCatalog();
-    });
-
-    /* ---------- Модальное окно объекта ---------- */
-    const modalHTML = `
-        <div class="modal" id="objectModal" aria-hidden="true" role="dialog">
-            <div class="modal__overlay" data-close></div>
-            <div class="modal__window">
-                <button class="modal__close" data-close aria-label="Закрыть">×</button>
-                <div class="modal__media" id="mMedia"></div>
-                <div class="modal__price" id="mPrice"></div>
-                <h3 class="modal__title" id="mTitle"></h3>
-                <p class="modal__addr" id="mAddr"></p>
-                <div class="modal__params" id="mParams"></div>
-                <p class="modal__desc" id="mDesc"></p>
-                <div class="modal__cta">
-                    <a class="btn btn--dark" href="tel:+78142550055">Позвонить: +7 (8142) 55-00-55</a>
-                    <button class="btn btn--outline" id="mToForm">Оставить заявку</button>
-                </div>
-            </div>
-        </div>`;
-    document.body.insertAdjacentHTML("beforeend", modalHTML);
-    const modal = document.getElementById("objectModal");
-
-    function openModal(id) {
-        const o = OBJECTS.find(x => x.id === Number(id));
-        if (!o) return;
-        document.getElementById("mMedia").style.backgroundImage = BG[o.type];
-        document.getElementById("mPrice").textContent = fmtPrice(o.price);
-        document.getElementById("mTitle").textContent = o.title + " — " + TYPE_LABELS[o.type];
-        document.getElementById("mAddr").textContent = "📍 Петрозаводск и окрестности: " + o.address;
-        document.getElementById("mParams").innerHTML =
-            o.params.map(p => `<span class="param">${p}</span>`).join("") +
-            (o.year ? `<span class="param">год постройки: ${o.year}</span>` : "") +
-            (pricePerSqm(o) ? `<span class="param">${pricePerSqm(o)}</span>` : "");
-        document.getElementById("mDesc").textContent = o.desc;
-        modal.classList.add("is-open");
-        modal.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
+        render();
     }
-    function closeModal() {
-        modal.classList.remove("is-open");
-        modal.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-    }
+
+    [...new Set(OBJECTS.map(o => o.district))].sort((a, b) => a.localeCompare(b, "ru"))
+        .forEach(d => $("district").add(new Option(d, d)));
+    $("demoNote").hidden = !DEMO_MODE;
+
+    $("filters").addEventListener("click", e => {
+        const btn = e.target.closest(".filter-btn");
+        if (btn) setType(btn.dataset.type);
+    });
+    document.querySelectorAll("[data-filter]").forEach(a =>
+        a.addEventListener("click", () => {
+            state.district = ""; state.maxPrice = 0;
+            $("district").value = ""; $("maxPrice").value = "";
+            setType(a.dataset.filter);
+        }));
+    $("district").addEventListener("change", e => { state.district = e.target.value; render(); });
+    $("maxPrice").addEventListener("change", e => { state.maxPrice = Number(e.target.value); render(); });
+    $("sortBy").addEventListener("change", e => { state.sort = e.target.value; render(); });
+
+    /* ---------- Карточка объекта ---------- */
+    const modal = $("objectModal");
+    let current = null;
+
     grid.addEventListener("click", e => {
         const btn = e.target.closest("[data-open]");
-        if (btn) openModal(btn.dataset.open);
+        if (!btn) return;
+        current = OBJECTS.find(o => o.id === Number(btn.dataset.open));
+        $("mPhotos").innerHTML = photos(current)
+            .map(src => `<img src="${src}" alt="${current.photos ? current.title : ""}">`).join("");
+        $("mPrice").textContent = fmt(current.price) + " ₽";
+        $("mTitle").textContent = current.title;
+        $("mAddr").textContent = TYPE_LABELS[current.type] + " · " + current.address + (DEMO_MODE ? " · пример объявления" : "");
+        $("mParams").innerHTML = [...current.params, unitPrice(current)].map(p => `<li>${p}</li>`).join("");
+        $("mDesc").textContent = current.desc;
+        modal.showModal();
     });
     modal.addEventListener("click", e => {
-        if (e.target.hasAttribute("data-close")) closeModal();
+        if (e.target === modal || e.target.closest("[data-close]")) modal.close();
     });
-    document.addEventListener("keydown", e => {
-        if (e.key === "Escape") closeModal();
-    });
-    document.getElementById("mToForm").addEventListener("click", () => {
-        closeModal();
-        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
-        const msg = document.getElementById("fMsg");
-        setTimeout(() => msg.focus(), 500);
+    $("mToForm").addEventListener("click", () => {
+        modal.close();
+        $("fType").value = "Интересует объект из каталога";
+        $("fMsg").value = `Интересует объект: ${current.title}, ${current.address}, ${fmt(current.price)} ₽`;
+        $("contact").scrollIntoView();
+        $("fName").focus({ preventScroll: true });
     });
 
-    /* ---------- Бургер-меню ---------- */
-    const burger = document.getElementById("burger");
-    const nav = document.getElementById("nav");
-    burger.addEventListener("click", () => {
-        burger.classList.toggle("is-open");
-        nav.classList.toggle("is-open");
-    });
-    nav.addEventListener("click", e => {
-        if (e.target.tagName === "A") {
-            burger.classList.remove("is-open");
-            nav.classList.remove("is-open");
-        }
-    });
+    /* ---------- Форма заявки (письмо из почтовой программы посетителя) ---------- */
+    const form = $("leadForm");
+    const result = $("formResult");
+    let letter = "";
 
-    /* ---------- Валидация формы ---------- */
-    const form = document.getElementById("leadForm");
-    const success = document.getElementById("formSuccess");
-
-    function setError(input, on) {
-        input.closest(".form__group").classList.toggle("has-error", on);
+    function check(input, ok) {
+        input.closest(".form__group").classList.toggle("has-error", !ok);
+        input.setAttribute("aria-invalid", String(!ok));
+        return ok;
     }
 
     form.addEventListener("submit", e => {
         e.preventDefault();
-        const name = document.getElementById("fName");
-        const phone = document.getElementById("fPhone");
-        let ok = true;
+        const name = $("fName"), phone = $("fPhone"), agree = $("fAgree");
+        const invalid = [
+            [name, name.value.trim().length >= 2],
+            [phone, phone.value.replace(/\D/g, "").length === 11],
+            [agree, agree.checked]
+        ].filter(([input, ok]) => !check(input, ok));
+        if (invalid.length) { invalid[0][0].focus(); return; }
 
-        if (name.value.trim().length < 2) { setError(name, true); ok = false; }
-        else setError(name, false);
+        const subject = "Заявка с сайта: " + $("fType").value;
+        letter = [
+            "Имя: " + name.value.trim(),
+            "Телефон: " + phone.value,
+            "Обращение: " + $("fType").value,
+            "Комментарий: " + ($("fMsg").value.trim() || "—"),
+            "",
+            "Даю согласие на обработку персональных данных (https://kristall-karelia.ru/privacy.html)."
+        ].join("\n");
 
-        const digits = phone.value.replace(/\D/g, "");
-        if (digits.length < 10) { setError(phone, true); ok = false; }
-        else setError(phone, false);
+        result.hidden = false;
+        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`;
+    });
+    form.addEventListener("input", () => { result.hidden = true; });
 
-        if (!ok) return;
-
-        // Демонстрационный сайт: имитация отправки
-        console.log("Заявка:", {
-            name: name.value.trim(),
-            phone: phone.value.trim(),
-            type: document.getElementById("fType").value,
-            message: document.getElementById("fMsg").value.trim()
-        });
-        form.reset();
-        success.hidden = false;
-        setTimeout(() => (success.hidden = true), 6000);
+    $("copyLetter").addEventListener("click", e => {
+        const done = text => { e.target.textContent = text; };
+        if (!navigator.clipboard) return done("Не удалось скопировать");
+        navigator.clipboard.writeText(letter).then(
+            () => done("Текст скопирован"),
+            () => done("Не удалось скопировать"));
     });
 
-    /* Лёгкая маска телефона */
-    document.getElementById("fPhone").addEventListener("input", function () {
+    /* Маска телефона */
+    $("fPhone").addEventListener("input", function () {
         let d = this.value.replace(/\D/g, "");
         if (d.startsWith("8")) d = "7" + d.slice(1);
         if (d && !d.startsWith("7")) d = "7" + d;
         d = d.slice(0, 11);
-        let out = "";
-        if (d.length) out = "+7";
+        let out = d ? "+7" : "";
         if (d.length > 1) out += " (" + d.slice(1, 4);
-        if (d.length >= 4) out += ") " + d.slice(4, 7);
-        if (d.length >= 7) out += "-" + d.slice(7, 9);
-        if (d.length >= 9) out += "-" + d.slice(9, 11);
+        if (d.length > 4) out += ") " + d.slice(4, 7);
+        if (d.length > 7) out += "-" + d.slice(7, 9);
+        if (d.length > 9) out += "-" + d.slice(9, 11);
         this.value = out;
     });
 
-    /* ---------- Инициализация ---------- */
-    renderCatalog();
+    render();
 })();
