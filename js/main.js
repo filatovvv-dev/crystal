@@ -19,7 +19,60 @@
 
     $("year").textContent = new Date().getFullYear();
 
-    /* На остальных страницах каталога и формы нет */
+    /* ---------- Форма заявки (письмо из почтовой программы посетителя) ---------- */
+    const form = $("leadForm");
+    const defaultTopic = (form && form.dataset.topic) || "Консультация";
+    let topic = defaultTopic;
+
+    if (form) {
+        const result = $("formResult");
+        let letter = "";
+        document.querySelectorAll('a[href="#contact"]').forEach(a =>
+            a.addEventListener("click", () => { topic = a.dataset.topic || defaultTopic; }));
+
+        function check(input, ok) {
+            input.closest(".form__group").classList.toggle("has-error", !ok);
+            input.setAttribute("aria-invalid", String(!ok));
+            return ok;
+        }
+
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+            const name = $("fName"), contact = $("fContact"), agree = $("fAgree");
+            const value = contact.value.trim();
+            const invalid = [
+                [name, name.value.trim().length >= 2],
+                [contact, /^\S+@\S+\.\S+$/.test(value) || (/^[\d\s()+-]+$/.test(value) && value.replace(/\D/g, "").length >= 10)],
+                [agree, agree.checked]
+            ].filter(([input, ok]) => !check(input, ok));
+            if (invalid.length) { invalid[0][0].focus(); return; }
+
+            const subject = "Заявка с сайта: " + topic;
+            letter = [
+                "Имя: " + name.value.trim(),
+                "Связаться: " + value,
+                "Тема: " + topic,
+                ...($("fType") ? ["Что планирую продать: " + ($("fType").value || "не указано")] : []),
+                "Комментарий: " + ($("fMsg").value.trim() || "—"),
+                "",
+                "Даю согласие на обработку персональных данных (https://kristall-karelia.ru/privacy.html)."
+            ].join("\n");
+
+            result.hidden = false;
+            window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`;
+        });
+        form.addEventListener("input", () => { result.hidden = true; });
+
+        $("copyLetter").addEventListener("click", e => {
+            const done = text => { e.target.textContent = text; };
+            if (!navigator.clipboard) return done("Не удалось скопировать");
+            navigator.clipboard.writeText(letter).then(
+                () => done("Текст скопирован"),
+                () => done("Не удалось скопировать"));
+        });
+    }
+
+    /* Каталог есть только на главной */
     const grid = $("catalogGrid");
     if (!grid) return;
 
@@ -121,55 +174,6 @@
         $("fMsg").value = `Интересует объект: ${current.title}, ${current.address}, ${fmt(current.price)} ₽`;
         $("contact").scrollIntoView();
         $("fName").focus({ preventScroll: true });
-    });
-
-    /* ---------- Форма заявки (письмо из почтовой программы посетителя) ---------- */
-    const form = $("leadForm");
-    const result = $("formResult");
-    let letter = "";
-    let topic = "Консультация";
-    document.querySelectorAll('a[href="#contact"]').forEach(a =>
-        a.addEventListener("click", () => { topic = a.dataset.topic || "Консультация"; }));
-
-    function check(input, ok) {
-        input.closest(".form__group").classList.toggle("has-error", !ok);
-        input.setAttribute("aria-invalid", String(!ok));
-        return ok;
-    }
-
-    form.addEventListener("submit", e => {
-        e.preventDefault();
-        const name = $("fName"), contact = $("fContact"), agree = $("fAgree");
-        const value = contact.value.trim();
-        const invalid = [
-            [name, name.value.trim().length >= 2],
-            [contact, /^\S+@\S+\.\S+$/.test(value) || (/^[\d\s()+-]+$/.test(value) && value.replace(/\D/g, "").length >= 10)],
-            [agree, agree.checked]
-        ].filter(([input, ok]) => !check(input, ok));
-        if (invalid.length) { invalid[0][0].focus(); return; }
-
-        const subject = "Заявка с сайта: " + topic;
-        letter = [
-            "Имя: " + name.value.trim(),
-            "Связаться: " + value,
-            "Тема: " + topic,
-            "Что планирую продать: " + ($("fType").value || "не указано"),
-            "Комментарий: " + ($("fMsg").value.trim() || "—"),
-            "",
-            "Даю согласие на обработку персональных данных (https://kristall-karelia.ru/privacy.html)."
-        ].join("\n");
-
-        result.hidden = false;
-        window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`;
-    });
-    form.addEventListener("input", () => { result.hidden = true; });
-
-    $("copyLetter").addEventListener("click", e => {
-        const done = text => { e.target.textContent = text; };
-        if (!navigator.clipboard) return done("Не удалось скопировать");
-        navigator.clipboard.writeText(letter).then(
-            () => done("Текст скопирован"),
-            () => done("Не удалось скопировать"));
     });
 
     render();
