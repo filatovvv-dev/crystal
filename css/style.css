@@ -204,3 +204,13 @@ body:has(.modal[open]) { overflow: hidden; }
     .hero__actions .btn { width: 100%; }
     .form { padding: 1.2rem; }
 }
+/* Низкие узкие экраны (например, 320×568): телефон первого экрана виден без прокрутки */
+@media (max-width: 360px) {
+    .hero { padding: 1.1rem 0 1.4rem; }
+    .hero h1 { font-size: 1.4rem; margin-bottom: .6rem; }
+    .hero p { font-size: .9rem; line-height: 1.45; margin-bottom: .9rem; }
+    .hero__actions { gap: .5rem; }
+    .hero__actions .btn { padding: .6rem .8rem; font-size: .85rem; }
+    .hero__contacts { margin-top: .7rem; gap: .2rem 1rem; font-size: .88rem; }
+    .hero__phone { font-size: 1.25rem; }
+}
