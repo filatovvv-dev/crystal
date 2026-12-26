@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-12-26T11:09:13+00:00",
+    "generatedAt": "2026-12-26T11:31:38+00:00",
     "items": [
         {
             "id": "48304",
@@ -23,14 +23,49 @@
                 "email": "prav1974@mail.ru"
             },
             "date": "2026-05-23",
-            "photos": []
+            "photos": [
+                "images/objects/48304/01.webp",
+                "images/objects/48304/02.webp",
+                "images/objects/48304/03.webp",
+                "images/objects/48304/04.webp",
+                "images/objects/48304/05.webp",
+                "images/objects/48304/06.webp",
+                "images/objects/48304/07.webp",
+                "images/objects/48304/08.webp",
+                "images/objects/48304/09.webp",
+                "images/objects/48304/10.webp",
+                "images/objects/48304/11.webp",
+                "images/objects/48304/12.webp",
+                "images/objects/48304/13.webp",
+                "images/objects/48304/14.webp",
+                "images/objects/48304/15.webp",
+                "images/objects/48304/16.webp",
+                "images/objects/48304/17.webp",
+                "images/objects/48304/18.webp",
+                "images/objects/48304/19.webp",
+                "images/objects/48304/20.webp",
+                "images/objects/48304/21.webp",
+                "images/objects/48304/22.webp",
+                "images/objects/48304/23.webp",
+                "images/objects/48304/24.webp",
+                "images/objects/48304/25.webp",
+                "images/objects/48304/26.webp",
+                "images/objects/48304/27.webp",
+                "images/objects/48304/28.webp",
+                "images/objects/48304/29.webp",
+                "images/objects/48304/30.webp",
+                "images/objects/48304/31.webp",
+                "images/objects/48304/32.webp",
+                "images/objects/48304/33.webp",
+                "images/objects/48304/34.webp"
+            ]
         },
         {
             "id": "46538",
             "status": "active",
             "title": "Дом с участком, 569,1 м²",
-            "address": "улица Фёдора Тимоскайнена, 6",
-            "district": "",
+            "address": "Петрозаводск, район Соломенное, улица Фёдора Тимоскайнена, 6",
+            "district": "район Соломенное",
             "price": 9700000,
             "currency": "RUR",
             "period": "",
@@ -47,7 +82,16 @@
                 "email": "stanvital@gmail.com"
             },
             "date": "2025-04-04",
-            "photos": []
+            "photos": [
+                "images/objects/46538/01.webp",
+                "images/objects/46538/02.webp",
+                "images/objects/46538/03.webp",
+                "images/objects/46538/04.webp",
+                "images/objects/46538/05.webp",
+                "images/objects/46538/06.webp",
+                "images/objects/46538/07.webp",
+                "images/objects/46538/08.webp"
+            ]
         }
     ]
 }

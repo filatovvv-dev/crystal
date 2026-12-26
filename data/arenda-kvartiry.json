@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-12-26T11:09:13+00:00",
+    "generatedAt": "2026-12-26T11:31:38+00:00",
     "items": [
         {
             "id": "24282",
@@ -24,7 +24,23 @@
                 "email": "stanvital@gmail.com"
             },
             "date": "2026-12-26",
-            "photos": []
+            "photos": [
+                "images/objects/24282/01.webp",
+                "images/objects/24282/02.webp",
+                "images/objects/24282/03.webp",
+                "images/objects/24282/04.webp",
+                "images/objects/24282/05.webp",
+                "images/objects/24282/06.webp",
+                "images/objects/24282/07.webp",
+                "images/objects/24282/08.webp",
+                "images/objects/24282/09.webp",
+                "images/objects/24282/10.webp",
+                "images/objects/24282/11.webp",
+                "images/objects/24282/12.webp",
+                "images/objects/24282/13.webp",
+                "images/objects/24282/14.webp",
+                "images/objects/24282/15.webp"
+            ]
         }
     ]
 }
