@@ -107,9 +107,13 @@
         $("catalogStatus").hidden = false;
     }
 
-    fetch(root + "data/" + grid.dataset.source + ".json", { cache: "no-cache" })
-        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(data => {
+    const load = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    const source = grid.dataset.source + ".json";
+
+    // объекты из фидов (data/) и добавленные в личном кабинете (lk/); второго файла может не быть
+    Promise.all([load(root + "data/" + source), load(root + "lk/feeds/public/" + source).catch(() => null)])
+        .then(([data, own]) => {
+            if (own) data = { generatedAt: data.generatedAt || (own.items.length ? own.generatedAt : null), items: [...own.items, ...data.items] };
             items = data.items.filter(o => o.status === "active");
             if (!items.length) {
                 return status(data.generatedAt ? "Сейчас объектов в этом разделе нет. Позвоните нам — поможем с поиском." : "Каталог обновляется. Актуальные предложения уточняйте по телефону +7 8142 555-000.");

@@ -1,0 +1,9 @@
+# секреты и рабочие данные личного кабинета
+lk/config.local.php
+lk/data/*.sqlite*
+lk/data/*.log
+lk/feeds/*
+!lk/feeds/index.html
+!lk/feeds/public/
+lk/feeds/public/*
+!lk/feeds/public/index.html
