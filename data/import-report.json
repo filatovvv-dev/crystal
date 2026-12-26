@@ -1,0 +1,63 @@
+{
+    "feeds": [
+        {
+            "source": "4570fce14936d8b0fdb2d4f86cde33f3.xml",
+            "offers": 8
+        },
+        {
+            "source": "4cbcc51a64cc10abd6ff3dbb27013978.xml",
+            "offers": 8
+        },
+        {
+            "source": "b22bbc20185e1e3a617971ef7a144bb7.xml",
+            "offers": 4
+        }
+    ],
+    "duplicates": [],
+    "skipped": [
+        {
+            "id": "987",
+            "reason": "нет подходящего каталога (гараж)",
+            "title": "Гараж, 53,4 м²"
+        }
+    ],
+    "failedPhotos": [],
+    "generatedAt": "2026-12-26T11:09:13+00:00",
+    "catalogs": {
+        "kvartiry": {
+            "total": 9,
+            "shown": 9,
+            "hidden": 0
+        },
+        "doma": {
+            "total": 2,
+            "shown": 2,
+            "hidden": 0
+        },
+        "uchastki": {
+            "total": 3,
+            "shown": 3,
+            "hidden": 0
+        },
+        "kommercheskaya": {
+            "total": 4,
+            "shown": 4,
+            "hidden": 0
+        },
+        "komnaty": {
+            "total": 0,
+            "shown": 0,
+            "hidden": 0
+        },
+        "arenda-kvartiry": {
+            "total": 1,
+            "shown": 1,
+            "hidden": 0
+        },
+        "arenda-kommercheskaya": {
+            "total": 0,
+            "shown": 0,
+            "hidden": 0
+        }
+    }
+}

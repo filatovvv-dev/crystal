@@ -18,6 +18,12 @@ const FEEDS = [
 const CATALOGS = ['kvartiry', 'doma', 'uchastki', 'kommercheskaya', 'komnaty', 'arenda-kvartiry', 'arenda-kommercheskaya'];
 const MAX_PHOTO_BYTES = 20_000_000;
 const MAX_SIDE = 1280;
+// в CRM одного сотрудника записывают по-разному: имя берём по номеру телефона
+const STAFF = [
+    '79217268530' => ['Андрей Приемышев', '+7 921 726-85-30'],
+    '79114000580' => ['Владимир Филатов', '+7 911 400-05-80'],
+    '79217260226' => ['Виталий Станиславский', '+7 921 726-02-26'],
+];
 
 if (PHP_SAPI !== 'cli') {
     exit("Запускается только из командной строки.\n");
@@ -108,6 +114,14 @@ function catalogFor(string $type, string $category, string $commercialType): ?st
     return null;
 }
 
+/** Текст описания без разметки и кадастровых номеров */
+function description(string $raw): string
+{
+    $plain = strip_tags(html_entity_decode($raw));
+    $plain = preg_replace('~кадастровый\s+номер[^\d\n]{0,30}\d{2}:\d{2}:\d+:\d+\.?~iu', '', $plain);
+    return trim(preg_replace(['~[ \t]+~', '~[ \t]+\n~', '~\n{3,}~'], [' ', "\n", "\n\n"], str_replace("\r", '', $plain)));
+}
+
 function parseOffer(SimpleXMLElement $offer): array
 {
     $id = preg_replace('~[^A-Za-z0-9_-]~', '-', trim((string) ($offer->attributes()['internal-id'] ?? '')));
@@ -126,6 +140,7 @@ function parseOffer(SimpleXMLElement $offer): array
         text($offer, 'location/sub-locality-name'),
         $street,
     ])));
+    $address = preg_replace('~(территория )?садовое некоммерческое товарищество~iu', 'СНТ', $address);
     $district = text($offer, 'location/sub-locality-name')
         ?: (text($offer, 'location/district') ?: text($offer, 'location/locality-name'));
 
@@ -162,7 +177,8 @@ function parseOffer(SimpleXMLElement $offer): array
     if (!preg_match('~owner|собственник|хозяин~u', $lower('sales-agent/category'))) {
         $phone = text($offer, 'sales-agent/phone');
         if ($phone !== '') {
-            $agent = ['name' => text($offer, 'sales-agent/name'), 'phone' => $phone, 'email' => text($offer, 'sales-agent/email')];
+            [$name, $phone] = STAFF[preg_replace('~\D~', '', $phone)] ?? [text($offer, 'sales-agent/name'), $phone];
+            $agent = ['name' => $name, 'phone' => $phone, 'email' => text($offer, 'sales-agent/email')];
         }
     }
 
@@ -188,7 +204,7 @@ function parseOffer(SimpleXMLElement $offer): array
         'area' => $area,
         'lotArea' => $lot,
         'params' => $params,
-        'description' => trim(preg_replace('~[ \t]+~', ' ', strip_tags(html_entity_decode(text($offer, 'description'))))),
+        'description' => description(text($offer, 'description')),
         'agent' => $agent,
         'date' => substr(text($offer, 'creation-date'), 0, 10),
         'updated' => text($offer, 'last-update-date') ?: text($offer, 'creation-date'),
@@ -297,8 +313,11 @@ foreach ($items as $item) {
         continue;
     }
     $item['photos'] = [];
-    if ($withPhotos && $item['status'] === 'active') {
-        $item['photos'] = savePhotos($root, $item, $report['failedPhotos']);
+    if ($item['status'] === 'active') {
+        // без скачивания оставляем то, что уже лежит на диске
+        $item['photos'] = $withPhotos
+            ? savePhotos($root, $item, $report['failedPhotos'])
+            : array_map(fn($f) => substr($f, strlen($root) + 1), glob("$root/images/objects/{$item['id']}/*.webp") ?: []);
     }
     $catalog = $item['catalog'];
     unset($item['images'], $item['catalog'], $item['category'], $item['updated']);
