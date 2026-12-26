@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-12-26T11:09:13+00:00",
+    "generatedAt": "2026-12-26T11:31:38+00:00",
     "items": [
         {
             "id": "8308",
@@ -23,7 +23,43 @@
                 "email": "prav1974@mail.ru"
             },
             "date": "2026-05-23",
-            "photos": []
+            "photos": [
+                "images/objects/8308/01.webp",
+                "images/objects/8308/02.webp",
+                "images/objects/8308/03.webp",
+                "images/objects/8308/04.webp",
+                "images/objects/8308/05.webp",
+                "images/objects/8308/06.webp",
+                "images/objects/8308/07.webp",
+                "images/objects/8308/08.webp",
+                "images/objects/8308/09.webp",
+                "images/objects/8308/10.webp",
+                "images/objects/8308/11.webp",
+                "images/objects/8308/12.webp",
+                "images/objects/8308/13.webp",
+                "images/objects/8308/14.webp",
+                "images/objects/8308/15.webp",
+                "images/objects/8308/16.webp",
+                "images/objects/8308/17.webp",
+                "images/objects/8308/18.webp",
+                "images/objects/8308/19.webp",
+                "images/objects/8308/20.webp",
+                "images/objects/8308/21.webp",
+                "images/objects/8308/22.webp",
+                "images/objects/8308/23.webp",
+                "images/objects/8308/24.webp",
+                "images/objects/8308/25.webp",
+                "images/objects/8308/26.webp",
+                "images/objects/8308/27.webp",
+                "images/objects/8308/28.webp",
+                "images/objects/8308/29.webp",
+                "images/objects/8308/30.webp",
+                "images/objects/8308/31.webp",
+                "images/objects/8308/32.webp",
+                "images/objects/8308/33.webp",
+                "images/objects/8308/34.webp",
+                "images/objects/8308/35.webp"
+            ]
         },
         {
             "id": "8309",
@@ -47,7 +83,34 @@
                 "email": "prav1974@mail.ru"
             },
             "date": "2026-05-23",
-            "photos": []
+            "photos": [
+                "images/objects/8309/01.webp",
+                "images/objects/8309/02.webp",
+                "images/objects/8309/03.webp",
+                "images/objects/8309/04.webp",
+                "images/objects/8309/05.webp",
+                "images/objects/8309/06.webp",
+                "images/objects/8309/07.webp",
+                "images/objects/8309/08.webp",
+                "images/objects/8309/09.webp",
+                "images/objects/8309/10.webp",
+                "images/objects/8309/11.webp",
+                "images/objects/8309/12.webp",
+                "images/objects/8309/13.webp",
+                "images/objects/8309/14.webp",
+                "images/objects/8309/15.webp",
+                "images/objects/8309/16.webp",
+                "images/objects/8309/17.webp",
+                "images/objects/8309/18.webp",
+                "images/objects/8309/19.webp",
+                "images/objects/8309/20.webp",
+                "images/objects/8309/21.webp",
+                "images/objects/8309/22.webp",
+                "images/objects/8309/23.webp",
+                "images/objects/8309/24.webp",
+                "images/objects/8309/25.webp",
+                "images/objects/8309/26.webp"
+            ]
         },
         {
             "id": "7207",
@@ -71,7 +134,21 @@
                 "email": "mail@vfilatov.ru"
             },
             "date": "2025-04-14",
-            "photos": []
+            "photos": [
+                "images/objects/7207/01.webp",
+                "images/objects/7207/02.webp",
+                "images/objects/7207/03.webp",
+                "images/objects/7207/04.webp",
+                "images/objects/7207/05.webp",
+                "images/objects/7207/06.webp",
+                "images/objects/7207/07.webp",
+                "images/objects/7207/08.webp",
+                "images/objects/7207/09.webp",
+                "images/objects/7207/10.webp",
+                "images/objects/7207/11.webp",
+                "images/objects/7207/12.webp",
+                "images/objects/7207/13.webp"
+            ]
         },
         {
             "id": "8325",
@@ -95,7 +172,27 @@
                 "email": "mail@vfilatov.ru"
             },
             "date": "2025-04-14",
-            "photos": []
+            "photos": [
+                "images/objects/8325/01.webp",
+                "images/objects/8325/02.webp",
+                "images/objects/8325/03.webp",
+                "images/objects/8325/04.webp",
+                "images/objects/8325/05.webp",
+                "images/objects/8325/06.webp",
+                "images/objects/8325/07.webp",
+                "images/objects/8325/08.webp",
+                "images/objects/8325/09.webp",
+                "images/objects/8325/10.webp",
+                "images/objects/8325/11.webp",
+                "images/objects/8325/12.webp",
+                "images/objects/8325/13.webp",
+                "images/objects/8325/14.webp",
+                "images/objects/8325/15.webp",
+                "images/objects/8325/16.webp",
+                "images/objects/8325/17.webp",
+                "images/objects/8325/18.webp",
+                "images/objects/8325/19.webp"
+            ]
         }
     ]
 }

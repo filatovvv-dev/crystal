@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-12-26T11:09:13+00:00",
+    "generatedAt": "2026-12-26T11:31:38+00:00",
     "items": [
         {
             "id": "8976",
@@ -22,7 +22,9 @@
                 "email": "prav1974@mail.ru"
             },
             "date": "2026-08-11",
-            "photos": []
+            "photos": [
+                "images/objects/8976/01.webp"
+            ]
         },
         {
             "id": "8897",
@@ -46,7 +48,15 @@
                 "email": "stanvital@gmail.com"
             },
             "date": "2026-05-27",
-            "photos": []
+            "photos": [
+                "images/objects/8897/01.webp",
+                "images/objects/8897/02.webp",
+                "images/objects/8897/03.webp",
+                "images/objects/8897/04.webp",
+                "images/objects/8897/05.webp",
+                "images/objects/8897/06.webp",
+                "images/objects/8897/07.webp"
+            ]
         },
         {
             "id": "9101",
@@ -70,7 +80,14 @@
                 "email": "stanvital@gmail.com"
             },
             "date": "2025-09-23",
-            "photos": []
+            "photos": [
+                "images/objects/9101/01.webp",
+                "images/objects/9101/02.webp",
+                "images/objects/9101/03.webp",
+                "images/objects/9101/04.webp",
+                "images/objects/9101/05.webp",
+                "images/objects/9101/06.webp"
+            ]
         }
     ]
 }

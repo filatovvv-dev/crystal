@@ -1,31 +1,6 @@
 {
-    "generatedAt": "2026-12-26T11:09:13+00:00",
+    "generatedAt": "2026-12-26T11:31:38+00:00",
     "items": [
-        {
-            "id": "188382",
-            "status": "active",
-            "title": "1-комнатная квартира, 34,3 м²",
-            "address": "Петрозаводск, район Кукковка, улица Питкярантская, 8",
-            "district": "район Кукковка",
-            "price": 4350000,
-            "currency": "RUR",
-            "period": "",
-            "area": 34.3,
-            "lotArea": null,
-            "params": [
-                "34,3 м²",
-                "3/16 этаж",
-                "панельный"
-            ],
-            "description": "Продаётся однокомнатная квартира в панельном 16-этажном доме в центральной части Кукковки, на улице Питкярантской, 8.\n\nЧто рядом:\n- ТЦ «Ритм», гипермаркет «Магнит», множество других магазинов, бытовые сервисы.\n- Остановка общественного транспорта в двух минутах ходьбы (троллейбусы №2, 4, 5 и автобусы №9, 21, 22, 25, 26, 30, 31) - быстро и удобно в любой район города.\n- Лицей № 13 - соседнее здание, детский сад - чуть дальше, 4-5 минут пешком.\n- Детская и взрослая поликлиники также в шаговой доступности.\n\nПо квартире:\n- 3 этаж из 16. Удобно, невысоко.\n- Окна выходят во двор, на южную сторону - солнечно в течение дня и нет шума от улицы.\n- Большая кухня - просторная для однушки, можно разместить полноценную обеденную зону.\n- Застекленная лоджия 6 кв.м - дополнительное помещение для отдыха, хранения или рабочего места.\n- Ремонт в квартире стоит обновить.\n- Санузел совмещённый.\n\nПочему имеет смысл смотреть:\nНевысокая цена. Южная сторона и окна во двор - редкое сочетание света и тишины. Большая кухня и застеклённая лоджия увеличивают функциональность. Подойдёт как для жизни одному человеку или паре, так и для сдачи в аренду. Ипотека и любые формы расчёта возможны. Продажа альтернативная, но встречный вариант подобран - сделку можно провести достаточно быстро.\n\nЗвоните, отвечу на вопросы и покажу квартиру в удобное время.",
-            "agent": {
-                "name": "Виталий Станиславский",
-                "phone": "+7 921 726-02-26",
-                "email": "stanvital@gmail.com"
-            },
-            "date": "2026-12-21",
-            "photos": []
-        },
         {
             "id": "188381",
             "status": "active",
@@ -49,7 +24,60 @@
                 "email": "prav1974@mail.ru"
             },
             "date": "2026-12-21",
-            "photos": []
+            "photos": [
+                "images/objects/188381/01.webp",
+                "images/objects/188381/02.webp",
+                "images/objects/188381/03.webp",
+                "images/objects/188381/04.webp",
+                "images/objects/188381/05.webp",
+                "images/objects/188381/06.webp",
+                "images/objects/188381/07.webp",
+                "images/objects/188381/08.webp",
+                "images/objects/188381/09.webp",
+                "images/objects/188381/10.webp",
+                "images/objects/188381/11.webp",
+                "images/objects/188381/12.webp",
+                "images/objects/188381/13.webp",
+                "images/objects/188381/14.webp",
+                "images/objects/188381/15.webp",
+                "images/objects/188381/16.webp",
+                "images/objects/188381/17.webp",
+                "images/objects/188381/18.webp",
+                "images/objects/188381/19.webp",
+                "images/objects/188381/20.webp",
+                "images/objects/188381/21.webp"
+            ]
+        },
+        {
+            "id": "188382",
+            "status": "active",
+            "title": "1-комнатная квартира, 34,3 м²",
+            "address": "Петрозаводск, район Кукковка, улица Питкярантская, 8",
+            "district": "район Кукковка",
+            "price": 4350000,
+            "currency": "RUR",
+            "period": "",
+            "area": 34.3,
+            "lotArea": null,
+            "params": [
+                "34,3 м²",
+                "3/16 этаж",
+                "панельный"
+            ],
+            "description": "Продаётся однокомнатная квартира в панельном 16-этажном доме в центральной части Кукковки, на улице Питкярантской, 8.\n\nЧто рядом:\n- ТЦ «Ритм», гипермаркет «Магнит», множество других магазинов, бытовые сервисы.\n- Остановка общественного транспорта в двух минутах ходьбы (троллейбусы №2, 4, 5 и автобусы №9, 21, 22, 25, 26, 30, 31) - быстро и удобно в любой район города.\n- Лицей № 13 - соседнее здание, детский сад - чуть дальше, 4-5 минут пешком.\n- Детская и взрослая поликлиники также в шаговой доступности.\n\nПо квартире:\n- 3 этаж из 16. Удобно, невысоко.\n- Окна выходят во двор, на южную сторону - солнечно в течение дня и нет шума от улицы.\n- Большая кухня - просторная для однушки, можно разместить полноценную обеденную зону.\n- Застекленная лоджия 6 кв.м - дополнительное помещение для отдыха, хранения или рабочего места.\n- Ремонт в квартире стоит обновить.\n- Санузел совмещённый.\n\nПочему имеет смысл смотреть:\nНевысокая цена. Южная сторона и окна во двор - редкое сочетание света и тишины. Большая кухня и застеклённая лоджия увеличивают функциональность. Подойдёт как для жизни одному человеку или паре, так и для сдачи в аренду. Ипотека и любые формы расчёта возможны. Продажа альтернативная, но встречный вариант подобран - сделку можно провести достаточно быстро.\n\nЗвоните, отвечу на вопросы и покажу квартиру в удобное время.",
+            "agent": {
+                "name": "Виталий Станиславский",
+                "phone": "+7 921 726-02-26",
+                "email": "stanvital@gmail.com"
+            },
+            "date": "2026-12-21",
+            "photos": [
+                "images/objects/188382/01.webp",
+                "images/objects/188382/02.webp",
+                "images/objects/188382/03.webp",
+                "images/objects/188382/04.webp",
+                "images/objects/188382/05.webp"
+            ]
         },
         {
             "id": "188314",
@@ -74,7 +102,26 @@
                 "email": "mail@vfilatov.ru"
             },
             "date": "2026-12-17",
-            "photos": []
+            "photos": [
+                "images/objects/188314/01.webp",
+                "images/objects/188314/02.webp",
+                "images/objects/188314/03.webp",
+                "images/objects/188314/04.webp",
+                "images/objects/188314/05.webp",
+                "images/objects/188314/06.webp",
+                "images/objects/188314/07.webp",
+                "images/objects/188314/08.webp",
+                "images/objects/188314/09.webp",
+                "images/objects/188314/10.webp",
+                "images/objects/188314/11.webp",
+                "images/objects/188314/12.webp",
+                "images/objects/188314/13.webp",
+                "images/objects/188314/14.webp",
+                "images/objects/188314/15.webp",
+                "images/objects/188314/16.webp",
+                "images/objects/188314/17.webp",
+                "images/objects/188314/18.webp"
+            ]
         },
         {
             "id": "186666",
@@ -99,7 +146,22 @@
                 "email": "stanvital@gmail.com"
             },
             "date": "2026-10-13",
-            "photos": []
+            "photos": [
+                "images/objects/186666/01.webp",
+                "images/objects/186666/02.webp",
+                "images/objects/186666/03.webp",
+                "images/objects/186666/04.webp",
+                "images/objects/186666/05.webp",
+                "images/objects/186666/06.webp",
+                "images/objects/186666/07.webp",
+                "images/objects/186666/08.webp",
+                "images/objects/186666/09.webp",
+                "images/objects/186666/10.webp",
+                "images/objects/186666/11.webp",
+                "images/objects/186666/12.webp",
+                "images/objects/186666/13.webp",
+                "images/objects/186666/14.webp"
+            ]
         },
         {
             "id": "184467",
@@ -124,32 +186,25 @@
                 "email": "stanvital@gmail.com"
             },
             "date": "2026-07-09",
-            "photos": []
-        },
-        {
-            "id": "183015",
-            "status": "active",
-            "title": "1-комнатная квартира, 34,4 м²",
-            "address": "поселок Чална-1, улица Весельницкого, 54",
-            "district": "Прионежский район",
-            "price": 2100000,
-            "currency": "RUR",
-            "period": "",
-            "area": 34.4,
-            "lotArea": null,
-            "params": [
-                "34,4 м²",
-                "2/5 этаж",
-                "панельный"
-            ],
-            "description": "Предлагаем 1-комнатную квартиру в гарнизоне Бесовец (Чална-1) на 2-м этаже 5-этажного панельного дома.\n\nЭкономия при приобретении.\nВ квартире, конечно, нужен ремонт. Зато вы при покупке не переплачиваете за отделку, оставшуюся от предыдущих владельцев, которую, скорее всего, всё равно пришлось бы обновлять.\n\nОднако, следует заметить, что кое-что в смысле ремонта уже сделано:\nВо-первых, установлены новые окна со стеклопакетами.\nВо-вторых, балкон не просто застеклен, но там и настелен пол, и отделаны деревом стенки.\nВ-третьих, установлены новые биметаллические радиаторы отопления.\n\nТехнические детали:\n- Площади: общая 34,4 м², кухня ~7 м².\n- Комната 17 м² с выходом на балкон.\n- Хороший этаж: 2/5.\n- Состояние: требуется ремонт. Полная свобода действий.\n- Санузел: раздельный.\n- Балкон: большой ~6 м², застеклен алюминиевым профилем.\n- Окна: на восток. Солнце с утра и до обеда.\n- Право: один собственник, никто не прописан, нет несовершеннолетних. Сделка прозрачна и быстра.\n\nИнфраструктура:\n- Транспорт: 300 м до автобусной остановки.\n- Образование: школа и детский сад - 5-6 минут пешком.\n- Магазины: имеются.\n- Парковка: во дворе у дома.\n\nЗвоните сейчас, чтобы договориться об осмотре.",
-            "agent": {
-                "name": "Виталий Станиславский",
-                "phone": "+7 921 726-02-26",
-                "email": "stanvital@gmail.com"
-            },
-            "date": "2026-05-07",
-            "photos": []
+            "photos": [
+                "images/objects/184467/01.webp",
+                "images/objects/184467/02.webp",
+                "images/objects/184467/03.webp",
+                "images/objects/184467/04.webp",
+                "images/objects/184467/05.webp",
+                "images/objects/184467/06.webp",
+                "images/objects/184467/07.webp",
+                "images/objects/184467/08.webp",
+                "images/objects/184467/09.webp",
+                "images/objects/184467/10.webp",
+                "images/objects/184467/11.webp",
+                "images/objects/184467/12.webp",
+                "images/objects/184467/13.webp",
+                "images/objects/184467/14.webp",
+                "images/objects/184467/15.webp",
+                "images/objects/184467/16.webp",
+                "images/objects/184467/17.webp"
+            ]
         },
         {
             "id": "183019",
@@ -174,7 +229,84 @@
                 "email": "prav1974@mail.ru"
             },
             "date": "2026-05-07",
-            "photos": []
+            "photos": [
+                "images/objects/183019/01.webp",
+                "images/objects/183019/02.webp",
+                "images/objects/183019/03.webp",
+                "images/objects/183019/04.webp",
+                "images/objects/183019/05.webp",
+                "images/objects/183019/06.webp",
+                "images/objects/183019/07.webp",
+                "images/objects/183019/08.webp",
+                "images/objects/183019/09.webp",
+                "images/objects/183019/10.webp",
+                "images/objects/183019/11.webp",
+                "images/objects/183019/12.webp",
+                "images/objects/183019/13.webp",
+                "images/objects/183019/14.webp",
+                "images/objects/183019/15.webp",
+                "images/objects/183019/16.webp",
+                "images/objects/183019/17.webp",
+                "images/objects/183019/18.webp",
+                "images/objects/183019/19.webp",
+                "images/objects/183019/20.webp",
+                "images/objects/183019/21.webp",
+                "images/objects/183019/22.webp",
+                "images/objects/183019/23.webp"
+            ]
+        },
+        {
+            "id": "183015",
+            "status": "active",
+            "title": "1-комнатная квартира, 34,4 м²",
+            "address": "поселок Чална-1, улица Весельницкого, 54",
+            "district": "Прионежский район",
+            "price": 2100000,
+            "currency": "RUR",
+            "period": "",
+            "area": 34.4,
+            "lotArea": null,
+            "params": [
+                "34,4 м²",
+                "2/5 этаж",
+                "панельный"
+            ],
+            "description": "Предлагаем 1-комнатную квартиру в гарнизоне Бесовец (Чална-1) на 2-м этаже 5-этажного панельного дома.\n\nЭкономия при приобретении.\nВ квартире, конечно, нужен ремонт. Зато вы при покупке не переплачиваете за отделку, оставшуюся от предыдущих владельцев, которую, скорее всего, всё равно пришлось бы обновлять.\n\nОднако, следует заметить, что кое-что в смысле ремонта уже сделано:\nВо-первых, установлены новые окна со стеклопакетами.\nВо-вторых, балкон не просто застеклен, но там и настелен пол, и отделаны деревом стенки.\nВ-третьих, установлены новые биметаллические радиаторы отопления.\n\nТехнические детали:\n- Площади: общая 34,4 м², кухня ~7 м².\n- Комната 17 м² с выходом на балкон.\n- Хороший этаж: 2/5.\n- Состояние: требуется ремонт. Полная свобода действий.\n- Санузел: раздельный.\n- Балкон: большой ~6 м², застеклен алюминиевым профилем.\n- Окна: на восток. Солнце с утра и до обеда.\n- Право: один собственник, никто не прописан, нет несовершеннолетних. Сделка прозрачна и быстра.\n\nИнфраструктура:\n- Транспорт: 300 м до автобусной остановки.\n- Образование: школа и детский сад - 5-6 минут пешком.\n- Магазины: имеются.\n- Парковка: во дворе у дома.\n\nЗвоните сейчас, чтобы договориться об осмотре.",
+            "agent": {
+                "name": "Виталий Станиславский",
+                "phone": "+7 921 726-02-26",
+                "email": "stanvital@gmail.com"
+            },
+            "date": "2026-05-07",
+            "photos": [
+                "images/objects/183015/01.webp",
+                "images/objects/183015/02.webp",
+                "images/objects/183015/03.webp",
+                "images/objects/183015/04.webp",
+                "images/objects/183015/05.webp",
+                "images/objects/183015/06.webp",
+                "images/objects/183015/07.webp",
+                "images/objects/183015/08.webp",
+                "images/objects/183015/09.webp",
+                "images/objects/183015/10.webp",
+                "images/objects/183015/11.webp",
+                "images/objects/183015/12.webp",
+                "images/objects/183015/13.webp",
+                "images/objects/183015/14.webp",
+                "images/objects/183015/15.webp",
+                "images/objects/183015/16.webp",
+                "images/objects/183015/17.webp",
+                "images/objects/183015/18.webp",
+                "images/objects/183015/19.webp",
+                "images/objects/183015/20.webp",
+                "images/objects/183015/21.webp",
+                "images/objects/183015/22.webp",
+                "images/objects/183015/23.webp",
+                "images/objects/183015/24.webp",
+                "images/objects/183015/25.webp",
+                "images/objects/183015/26.webp",
+                "images/objects/183015/27.webp"
+            ]
         },
         {
             "id": "180643",
@@ -199,7 +331,38 @@
                 "email": "mail@vfilatov.ru"
             },
             "date": "2026-03-10",
-            "photos": []
+            "photos": [
+                "images/objects/180643/01.webp",
+                "images/objects/180643/02.webp",
+                "images/objects/180643/03.webp",
+                "images/objects/180643/04.webp",
+                "images/objects/180643/05.webp",
+                "images/objects/180643/06.webp",
+                "images/objects/180643/07.webp",
+                "images/objects/180643/08.webp",
+                "images/objects/180643/09.webp",
+                "images/objects/180643/10.webp",
+                "images/objects/180643/11.webp",
+                "images/objects/180643/12.webp",
+                "images/objects/180643/13.webp",
+                "images/objects/180643/14.webp",
+                "images/objects/180643/15.webp",
+                "images/objects/180643/16.webp",
+                "images/objects/180643/17.webp",
+                "images/objects/180643/18.webp",
+                "images/objects/180643/19.webp",
+                "images/objects/180643/20.webp",
+                "images/objects/180643/21.webp",
+                "images/objects/180643/22.webp",
+                "images/objects/180643/23.webp",
+                "images/objects/180643/24.webp",
+                "images/objects/180643/25.webp",
+                "images/objects/180643/26.webp",
+                "images/objects/180643/27.webp",
+                "images/objects/180643/28.webp",
+                "images/objects/180643/29.webp",
+                "images/objects/180643/30.webp"
+            ]
         },
         {
             "id": "178079",
@@ -224,7 +387,36 @@
                 "email": "prav1974@mail.ru"
             },
             "date": "2025-11-27",
-            "photos": []
+            "photos": [
+                "images/objects/178079/01.webp",
+                "images/objects/178079/02.webp",
+                "images/objects/178079/03.webp",
+                "images/objects/178079/04.webp",
+                "images/objects/178079/05.webp",
+                "images/objects/178079/06.webp",
+                "images/objects/178079/07.webp",
+                "images/objects/178079/08.webp",
+                "images/objects/178079/09.webp",
+                "images/objects/178079/10.webp",
+                "images/objects/178079/11.webp",
+                "images/objects/178079/12.webp",
+                "images/objects/178079/13.webp",
+                "images/objects/178079/14.webp",
+                "images/objects/178079/15.webp",
+                "images/objects/178079/16.webp",
+                "images/objects/178079/17.webp",
+                "images/objects/178079/18.webp",
+                "images/objects/178079/19.webp",
+                "images/objects/178079/20.webp",
+                "images/objects/178079/21.webp",
+                "images/objects/178079/22.webp",
+                "images/objects/178079/23.webp",
+                "images/objects/178079/24.webp",
+                "images/objects/178079/25.webp",
+                "images/objects/178079/26.webp",
+                "images/objects/178079/27.webp",
+                "images/objects/178079/28.webp"
+            ]
         }
     ]
 }
