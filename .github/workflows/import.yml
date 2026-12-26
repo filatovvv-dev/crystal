@@ -1,0 +1,26 @@
+name: Импорт объектов из фидов
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Импорт
+        run: php scripts/import-from-feed.php
+      - name: Сохранить в отдельную ветку
+        run: |
+          git add -A data images/objects 2>/dev/null || git add -A data
+          if git diff --cached --quiet; then echo "Изменений нет"; exit 0; fi
+          branch="import/$(date +%Y-%m-%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -m "Импорт объектов из фидов"
+          git push origin "$branch"
+          echo "Откройте PR: https://github.com/$GITHUB_REPOSITORY/compare/$branch?expand=1" >> "$GITHUB_STEP_SUMMARY"

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Купить квартиру в Петрозаводске — каталог агентства «Кристалл»</title>
-    <meta name="description" content="Каталог квартир на вторичном рынке Петрозаводска: цены, площади, районы. Агентство недвижимости «Кристалл».">
+    <meta name="description" content="Квартиры на вторичном рынке Петрозаводска: фото, цены, площади, контакты агентов агентства «Кристалл».">
     <meta name="theme-color" content="#992B2B">
     <link rel="canonical" href="https://kristall-karelia.ru/katalog/kvartiry.html">
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
@@ -39,16 +39,14 @@
         <div class="container">
             <nav class="crumbs" aria-label="Навигационная цепочка"><a href="../index.html">Главная</a> / <span aria-current="page">Квартиры</span></nav>
             <h1>Квартиры в Петрозаводске</h1>
-            <p>Квартиры на вторичном рынке: отберите по району и цене, откройте карточку и оставьте заявку по понравившемуся варианту.</p>
+            <p>Квартиры на вторичном рынке: отберите по району и цене, откройте карточку и свяжитесь с агентом.</p>
         </div>
     </section>
 
     <section>
         <div class="container">
-            <div class="owner" data-owner="flat"><p>Хотите продать свою квартиру? Получите консультацию по подготовке и организации продажи.</p><a class="btn btn--primary" href="../uslugi/prodazha-kvartir.html">Продать квартиру с «Кристаллом»</a></div>
-            <h2 class="section-title">Объекты в продаже</h2>
-            <p class="notice" id="demoNote" hidden>Сейчас каталог заполнен примерами объявлений. Актуальные предложения уточняйте по телефону <a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a>.</p>
-            <div class="selects">
+            <div class="owner"><p>Хотите продать свою квартиру? Получите консультацию по подготовке и организации продажи.</p><a class="btn btn--primary" href="../uslugi/prodazha-kvartir.html">Продать квартиру с «Кристаллом»</a></div>
+            <div class="selects" id="catalogControls" hidden>
                 <label>Район <select id="district"><option value="">Любой</option></select></label>
                 <label>Цена <select id="maxPrice">
                     <option value="">Любая</option>
@@ -63,14 +61,18 @@
                     <option value="price-desc">Сначала дороже</option>
                 </select></label>
             </div>
-            <div class="catalog__grid" id="catalogGrid" data-type="flat" data-root="../" aria-live="polite"></div>
+            <div class="catalog__grid" id="catalogGrid" data-source="kvartiry" data-placeholder="flats.svg" aria-live="polite"></div>
+            <p class="catalog__empty" id="catalogStatus" role="status" hidden></p>
             <p class="catalog__empty" id="catalogEmpty" hidden>По выбранным условиям объектов нет. Позвоните нам — поможем с поиском.</p>
             <noscript><p class="catalog__empty">Для просмотра каталога включите JavaScript или позвоните <a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a>.</p></noscript>
             <h2 class="section-title catalog__more">Другие разделы каталога</h2>
             <ul class="factors">
+                <li><a href="komnaty.html">Комнаты</a></li>
                 <li><a href="doma.html">Дома и коттеджи</a></li>
                 <li><a href="uchastki.html">Земельные участки</a></li>
-                <li><a href="../index.html#catalog">Все объекты</a></li>
+                <li><a href="kommercheskaya.html">Коммерческая</a></li>
+                <li><a href="arenda-kvartiry.html">Аренда квартир</a></li>
+                <li><a href="arenda-kommercheskaya.html">Аренда коммерческой</a></li>
             </ul>
         </div>
     </section>
@@ -143,7 +145,8 @@
         <h3 id="mTitle"></h3>
         <p class="item-card__addr" id="mAddr"></p>
         <ul class="params" id="mParams"></ul>
-        <p id="mDesc"></p>
+        <p id="mDesc" class="modal__desc"></p>
+        <div id="mAgent"></div>
         <div class="modal__cta">
             <a class="btn btn--primary" href="tel:+78142555000">Позвонить</a>
             <button type="button" class="btn btn--outline" id="mToForm">Оставить заявку</button>
@@ -151,7 +154,6 @@
     </div>
 </dialog>
 
-<script src="../js/data.js"></script>
 <footer class="footer">
     <div class="container footer__inner">
         <div><img src="../images/crystal2026invert.svg" width="260" height="132" alt="Кристалл — недвижимость" loading="lazy"></div>
@@ -162,6 +164,18 @@
             <a href="../index.html#catalog">Объекты</a>
             <a href="../index.html#contacts">Контакты</a>
         </div>
+        <nav aria-label="Каталог">
+            <h2>Каталог</h2>
+            <ul>
+                <li><a href="kvartiry.html">Квартиры</a></li>
+                <li><a href="komnaty.html">Комнаты</a></li>
+                <li><a href="doma.html">Дома и коттеджи</a></li>
+                <li><a href="uchastki.html">Земельные участки</a></li>
+                <li><a href="kommercheskaya.html">Коммерческая</a></li>
+                <li><a href="arenda-kvartiry.html">Аренда квартир</a></li>
+                <li><a href="arenda-kommercheskaya.html">Аренда коммерческой</a></li>
+            </ul>
+        </nav>
         <address>
             <h2>Контакты</h2>
             <p><a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a><br><a href="mailto:mail@kristall-karelia.ru">mail@kristall-karelia.ru</a><br>пн–пт 9:00–19:00</p>
@@ -176,5 +190,6 @@
     </div>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/catalog.js"></script>
 </body>
 </html>

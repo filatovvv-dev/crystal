@@ -121,7 +121,7 @@ select, input[type=text], textarea { font: inherit; font-size: 1rem; color: var(
 /* Подвал: цвет совпадает с фоном инвертированного логотипа */
 .footer { background: var(--brand); color: #fff; font-size: .9rem; padding-top: 2rem; }
 .footer a { color: #fff; }
-.footer__inner { display: grid; grid-template-columns: 1.3fr 1fr 1.6fr; gap: 2rem; align-items: center; padding-bottom: 1.5rem; }
+.footer__inner { display: grid; grid-template-columns: 1.3fr .8fr 1.2fr 1.5fr; gap: 2rem; align-items: center; padding-bottom: 1.5rem; }
 .footer__inner img { width: 260px; height: auto; margin-left: -1.6rem; }
 .footer h2 { font-size: 1rem; margin-bottom: .7rem; }
 .footer__inner div:nth-child(2) a { display: block; width: fit-content; }
@@ -222,6 +222,11 @@ body:has(.modal[open]) { overflow: hidden; }
 .form__lead { margin: -.6rem 0 1.1rem; font-size: .9rem; color: var(--muted); }
 .form__trap { position: absolute; left: -9999px; }
 .form__alert { margin-top: 1rem; color: #b3261e; font-size: .9rem; }
+
+.item-card__agent { font-size: .84rem; margin-bottom: .8rem; }
+.item-card__agent a { white-space: nowrap; font-weight: 600; }
+.modal__desc { white-space: pre-line; }
+.footer__inner nav a { display: block; width: fit-content; }
 
 /* Адаптив */
 @media (max-width: 1024px) {
