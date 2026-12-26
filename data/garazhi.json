@@ -1,5 +1,5 @@
 {
-    "generatedAt": "2026-12-26T14:19:49+00:00",
+    "generatedAt": "2026-12-26T17:08:42+00:00",
     "items": [
         {
             "id": "987",
@@ -26,7 +26,24 @@
                 "email": "prav1974@mail.ru"
             },
             "date": "2026-06-23",
-            "photos": []
+            "photos": [
+                "images/objects/987/01.webp",
+                "images/objects/987/02.webp",
+                "images/objects/987/03.webp",
+                "images/objects/987/04.webp",
+                "images/objects/987/05.webp",
+                "images/objects/987/06.webp",
+                "images/objects/987/07.webp",
+                "images/objects/987/08.webp",
+                "images/objects/987/09.webp",
+                "images/objects/987/10.webp",
+                "images/objects/987/11.webp",
+                "images/objects/987/12.webp",
+                "images/objects/987/13.webp",
+                "images/objects/987/14.webp",
+                "images/objects/987/15.webp",
+                "images/objects/987/16.webp"
+            ]
         }
     ]
 }
