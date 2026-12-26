@@ -9,11 +9,17 @@ function code_hash(string $code): string
     return hash_hmac('sha256', $code, (string) config('secret'));
 }
 
+/** HTTPS определяется по самому запросу, а не по site_url */
+function is_https(): bool
+{
+    $https = strtolower((string) ($_SERVER['HTTPS'] ?? ''));
+    $forwarded = strtolower(trim(explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0]));
+    return ($https !== '' && $https !== 'off') || $forwarded === 'https' || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443';
+}
+
 function cookie_options(int $expires): array
 {
-    // путь — папка lk/, откуда бы ни был вызван скрипт
-    $path = preg_replace('~/(api/)?[^/]*$~', '/', $_SERVER['SCRIPT_NAME'] ?? '/lk/index.php');
-    return ['expires' => $expires, 'path' => $path, 'secure' => true, 'httponly' => true, 'samesite' => 'Lax'];
+    return ['expires' => $expires, 'path' => '/', 'secure' => is_https(), 'httponly' => true, 'samesite' => 'Lax'];
 }
 
 /** Всегда отвечает одинаково, чтобы нельзя было проверить, есть ли такой адрес */
