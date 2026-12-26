@@ -1,0 +1,30 @@
+<?php defined('LK_DIR') || exit;
+$checks = [];
+foreach (['pdo_sqlite', 'curl', 'gd', 'openssl'] as $ext) $checks["Расширение PHP $ext"] = extension_loaded($ext);
+$checks['GD умеет WebP'] = function_exists('imagewebp');
+$checks['Запись в lk/data'] = is_writable(LK_DIR . '/data');
+$checks['Запись в lk/feeds'] = is_writable(LK_DIR . '/feeds');
+$checks['В config.local.php задан адрес сайта (https)'] = str_starts_with(site_url(), 'https://');
+$checks['Telegram отвечает серверу'] = telegram('getMe') !== null;
+
+// база не должна скачиваться из интернета
+$db = realpath((string) config('db_path', LK_DIR . '/data/kristall.sqlite'));
+$lk = realpath(LK_DIR);
+$exposed = null;
+if ($db && $lk && !str_starts_with($db, $lk . DIRECTORY_SEPARATOR)) {
+    $exposed = false;
+} elseif ($db && site_url() !== '') {
+    $curl = curl_init(site_url() . '/lk/' . str_replace('\\', '/', substr($db, strlen($lk) + 1)));
+    curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6, CURLOPT_RANGE => '0-15', CURLOPT_FOLLOWLOCATION => true]);
+    $body = curl_exec($curl);
+    if (curl_getinfo($curl, CURLINFO_HTTP_CODE)) $exposed = str_starts_with((string) $body, 'SQLite format');
+}
+?>
+<h1>Проверка сервера</h1>
+<?php if ($exposed): ?><p class="errors" role="alert"><b>База данных скачивается из интернета.</b> Перенесите её за пределы папки сайта (параметр db_path в config.local.php) или закройте папку lk/data в настройках хостинга.</p><?php endif ?>
+<ul class="card">
+<?php foreach ($checks as $label => $ok): ?><li><?= $ok ? '✅' : '❌' ?> <?= e($label) ?></li><?php endforeach ?>
+    <li><?= $exposed === false ? '✅ База закрыта от скачивания' : ($exposed ? '❌ База открыта' : '⚠️ Не удалось проверить, закрыта ли база: откройте адрес /lk/data/kristall.sqlite в браузере, должна быть ошибка') ?></li>
+    <li>PHP <?= e(PHP_VERSION) ?>, загрузка файла до <?= e(ini_get('upload_max_filesize')) ?>, всего за раз до <?= e(ini_get('post_max_size')) ?></li>
+</ul>
+<form method="post" action="api/users.php"><?= csrf_field() ?><button class="btn" name="action" value="test_mail">Отправить мне проверочное письмо</button></form>

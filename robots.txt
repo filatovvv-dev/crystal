@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /lk/
+Allow: /lk/feeds/
 
 Sitemap: https://kristall-karelia.ru/sitemap.xml
