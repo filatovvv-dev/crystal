@@ -3,6 +3,7 @@
     "use strict";
 
     const EMAIL = "mail@kristall-karelia.ru";
+    const MIN_FILL_MS = 3000;
     const $ = id => document.getElementById(id);
 
     /* ---------- Меню ---------- */
@@ -30,29 +31,51 @@
         document.querySelectorAll('a[href="#contact"]').forEach(a =>
             a.addEventListener("click", () => { topic = a.dataset.topic || defaultTopic; }));
 
-        function check(input, ok) {
-            input.closest(".form__group").classList.toggle("has-error", !ok);
-            input.setAttribute("aria-invalid", String(!ok));
-            return ok;
+        const alertBox = $("formAlert");
+        function check(input, error) {
+            const group = input.closest(".form__group");
+            group.classList.toggle("has-error", Boolean(error));
+            input.setAttribute("aria-invalid", String(Boolean(error)));
+            if (error) group.querySelector(".form__error").textContent = error;
+            return !error;
+        }
+
+        function contactError(value) {
+            if (!value) return "Укажите телефон, e-mail или ник в Telegram";
+            if (value.startsWith("@")) return /^@\w{5,32}$/.test(value) ? "" : "Ник в Telegram: от 5 латинских букв, цифр или _ после @";
+            if (value.includes("@")) return /^\S+@\S+\.\S+$/.test(value) ? "" : "Проверьте e-mail: например, name@mail.ru";
+            if (!/^[\d\s()+-]+$/.test(value)) return "Введите номер телефона, e-mail или @ник в Telegram";
+            return value.replace(/\D/g, "").length >= 10 ? "" : "В номере телефона должно быть не менее 10 цифр";
+        }
+
+        function stop(message) {
+            alertBox.textContent = message;
+            alertBox.hidden = false;
         }
 
         form.addEventListener("submit", e => {
             e.preventDefault();
+            alertBox.hidden = true;
+            result.hidden = true;
             const name = $("fName"), contact = $("fContact"), agree = $("fAgree");
             const value = contact.value.trim();
             const invalid = [
-                [name, name.value.trim().length >= 2],
-                [contact, /^\S+@\S+\.\S+$/.test(value) || (/^[\d\s()+-]+$/.test(value) && value.replace(/\D/g, "").length >= 10)],
-                [agree, agree.checked]
-            ].filter(([input, ok]) => !check(input, ok));
+                [name, name.value.trim().length >= 2 ? "" : "Укажите имя: не менее двух букв"],
+                [contact, contactError(value)],
+                [agree, agree.checked ? "" : "Отметьте согласие: без него мы не можем принять заявку"]
+            ].filter(([input, error]) => !check(input, error));
             if (invalid.length) { invalid[0][0].focus(); return; }
+
+            /* Защита от автоматического заполнения: скрытое поле и минимальная задержка */
+            if ($("fTrap").value) return stop("Заполнено служебное поле. Обновите страницу или позвоните нам: +7 8142 555-000.");
+            if (performance.now() < MIN_FILL_MS) return stop("Форма заполнена слишком быстро. Подождите пару секунд и нажмите кнопку ещё раз.");
 
             const subject = "Заявка с сайта: " + topic;
             letter = [
                 "Имя: " + name.value.trim(),
                 "Связаться: " + value,
                 "Тема: " + topic,
-                ...($("fType") ? ["Что планирую продать: " + ($("fType").value || "не указано")] : []),
+                "Что планирую продать: " + ($("fType").value || "не указано"),
                 "Комментарий: " + ($("fMsg").value.trim() || "—"),
                 "",
                 "Даю согласие на обработку персональных данных (https://kristall-karelia.ru/privacy.html)."
@@ -61,7 +84,7 @@
             result.hidden = false;
             window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`;
         });
-        form.addEventListener("input", () => { result.hidden = true; });
+        form.addEventListener("input", () => { result.hidden = true; alertBox.hidden = true; });
 
         $("copyLetter").addEventListener("click", e => {
             const done = text => { e.target.textContent = text; };
@@ -72,9 +95,11 @@
         });
     }
 
-    /* Каталог есть только на главной */
+    /* Дальше — каталог (главная и страницы в katalog/) */
     const grid = $("catalogGrid");
     if (!grid) return;
+    const root = grid.dataset.root || "";
+    const onlyType = grid.dataset.type || "";
 
     /* ---------- Каталог ---------- */
     const PLACEHOLDER = {
@@ -83,11 +108,11 @@
         land: "images/land.svg",
         commerce: "images/commercial.svg"
     };
-    const state = { type: "all", district: "", maxPrice: 0, sort: "date-desc" };
+    const state = { type: onlyType || "all", district: "", maxPrice: 0, sort: "date-desc" };
 
     const fmt = n => n.toLocaleString("ru-RU");
     const unitPrice = o => fmt(Math.round(o.price / o.area)) + (o.type === "land" ? " ₽ за сотку" : " ₽/м²");
-    const photos = o => (o.photos && o.photos.length ? o.photos : [PLACEHOLDER[o.type]]);
+    const photos = o => (o.photos && o.photos.length ? o.photos : [PLACEHOLDER[o.type]]).map(src => root + src);
     const comparators = {
         "date-desc": (a, b) => b.dateAdded.localeCompare(a.dateAdded),
         "price-asc": (a, b) => a.price - b.price,
@@ -126,14 +151,15 @@
             b.classList.toggle("is-active", active);
             b.setAttribute("aria-pressed", String(active));
         });
+        document.querySelectorAll("[data-owner]").forEach(el => { el.hidden = el.dataset.owner !== type; });
         render();
     }
 
-    [...new Set(OBJECTS.map(o => o.district))].sort((a, b) => a.localeCompare(b, "ru"))
+    [...new Set(OBJECTS.filter(o => !onlyType || o.type === onlyType).map(o => o.district))].sort((a, b) => a.localeCompare(b, "ru"))
         .forEach(d => $("district").add(new Option(d, d)));
     $("demoNote").hidden = !DEMO_MODE;
 
-    $("filters").addEventListener("click", e => {
+    $("filters")?.addEventListener("click", e => {
         const btn = e.target.closest(".filter-btn");
         if (btn) setType(btn.dataset.type);
     });

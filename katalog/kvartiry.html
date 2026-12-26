@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Купить квартиру в Петрозаводске — каталог агентства «Кристалл»</title>
+    <meta name="description" content="Каталог квартир на вторичном рынке Петрозаводска: цены, площади, районы. Агентство недвижимости «Кристалл».">
+    <meta name="theme-color" content="#992B2B">
+    <link rel="canonical" href="https://kristall-karelia.ru/katalog/kvartiry.html">
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/fonts.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://kristall-karelia.ru/"}, {"@type": "ListItem", "position": 2, "name": "Квартиры", "item": "https://kristall-karelia.ru/katalog/kvartiry.html"}]}
+    </script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="header">
+    <div class="container header__inner">
+        <a href="../index.html" class="logo">
+            <img src="../images/crystal2026.svg" width="138" height="60" alt="Агентство недвижимости «Кристалл»">
+        </a>
+        <nav class="nav" id="nav" aria-label="Основное меню">
+            <a href="../o-kompanii.html">О компании</a>
+            <a href="../index.html#tasks">Услуги</a>
+            <a href="../index.html#complex">Сложные сделки</a>
+            <a href="../index.html#steps">Этапы сделки</a>
+            <a href="../index.html#catalog">Объекты</a>
+            <a href="../index.html#contacts">Контакты</a>
+        </nav>
+        <a href="tel:+78142555000" class="header__phone">+7 8142 555-000</a>
+        <button type="button" class="burger" id="burger" aria-label="Меню" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<main id="main">
+    <section class="hero hero--page hero--catalog">
+        <div class="container">
+            <nav class="crumbs" aria-label="Навигационная цепочка"><a href="../index.html">Главная</a> / <span aria-current="page">Квартиры</span></nav>
+            <h1>Квартиры в Петрозаводске</h1>
+            <p>Квартиры на вторичном рынке: отберите по району и цене, откройте карточку и оставьте заявку по понравившемуся варианту.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="owner" data-owner="flat"><p>Хотите продать свою квартиру? Получите консультацию по подготовке и организации продажи.</p><a class="btn btn--primary" href="../uslugi/prodazha-kvartir.html">Продать квартиру с «Кристаллом»</a></div>
+            <h2 class="section-title">Объекты в продаже</h2>
+            <p class="notice" id="demoNote" hidden>Сейчас каталог заполнен примерами объявлений. Актуальные предложения уточняйте по телефону <a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a>.</p>
+            <div class="selects">
+                <label>Район <select id="district"><option value="">Любой</option></select></label>
+                <label>Цена <select id="maxPrice">
+                    <option value="">Любая</option>
+                    <option value="2000000">до 2 млн ₽</option>
+                    <option value="4000000">до 4 млн ₽</option>
+                    <option value="6000000">до 6 млн ₽</option>
+                    <option value="9000000">до 9 млн ₽</option>
+                </select></label>
+                <label>Порядок <select id="sortBy">
+                    <option value="date-desc">Сначала новые</option>
+                    <option value="price-asc">Сначала дешевле</option>
+                    <option value="price-desc">Сначала дороже</option>
+                </select></label>
+            </div>
+            <div class="catalog__grid" id="catalogGrid" data-type="flat" data-root="../" aria-live="polite"></div>
+            <p class="catalog__empty" id="catalogEmpty" hidden>По выбранным условиям объектов нет. Позвоните нам — поможем с поиском.</p>
+            <noscript><p class="catalog__empty">Для просмотра каталога включите JavaScript или позвоните <a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a>.</p></noscript>
+            <h2 class="section-title catalog__more">Другие разделы каталога</h2>
+            <ul class="factors">
+                <li><a href="doma.html">Дома и коттеджи</a></li>
+                <li><a href="uchastki.html">Земельные участки</a></li>
+                <li><a href="../index.html#catalog">Все объекты</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="dark" id="contact">
+        <div class="container contact">
+            <div>
+                <h2 class="section-title section-title--left">Позвоните или напишите нам</h2>
+                <ul class="contact__links">
+                    <li>Телефон офиса: <a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a></li>
+                    <li>График: пн–пт 9:00–19:00</li>
+                    <li>E-mail: <a href="mailto:mail@kristall-karelia.ru">mail@kristall-karelia.ru</a></li>
+                    <li>Офис: г.&nbsp;Петрозаводск, ул.&nbsp;Ф.&nbsp;Энгельса, д.&nbsp;10, каб.&nbsp;309</li>
+                    <li><a href="../index.html#contacts">Карты и контакты специалистов</a></li>
+                </ul>
+            </div>
+            <form class="form" id="leadForm" data-topic="Консультация" novalidate>
+                <h3>Получите консультацию по продаже недвижимости</h3>
+                <p class="form__lead">Оставьте контакт — мы свяжемся с вами и уточним детали вашей задачи.</p>
+                <div class="form__group">
+                    <label for="fName">Ваше имя *</label>
+                    <input type="text" id="fName" autocomplete="name" required aria-describedby="eName">
+                    <span class="form__error" id="eName">Укажите имя: не менее двух букв</span>
+                </div>
+                <div class="form__group">
+                    <label for="fContact">Телефон, e-mail или ник в Telegram *</label>
+                    <input type="text" id="fContact" required aria-describedby="eContact">
+                    <span class="form__error" id="eContact">Укажите, как с вами связаться</span>
+                </div>
+                <div class="form__group">
+                    <label for="fType">Что планируете продать?</label>
+                    <select id="fType">
+                        <option value="">Не выбрано</option>
+                        <option>Квартира</option>
+                        <option>Дом</option>
+                        <option>Участок</option>
+                        <option>Коммерческая недвижимость</option>
+                        <option>Другое</option>
+                    </select>
+                </div>
+                <div class="form__group">
+                    <label for="fMsg">Комментарий (без паспортных данных)</label>
+                    <textarea id="fMsg" rows="3"></textarea>
+                </div>
+                <div class="form__trap" aria-hidden="true">
+                    <label>Не заполняйте это поле <input type="text" id="fTrap" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <div class="form__group">
+                    <label class="form__agree"><input type="checkbox" id="fAgree" required aria-describedby="eAgree">
+                        <span>Даю согласие на обработку персональных данных на условиях <a href="../privacy.html">Политики</a> *</span></label>
+                    <span class="form__error" id="eAgree">Отметьте согласие: без него мы не можем принять заявку</span>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+                <p class="form__hint">Откроется ваша почтовая программа с готовым письмом — останется нажать «Отправить».</p>
+                <p class="form__alert" id="formAlert" role="alert" hidden></p>
+                <div class="form__result" id="formResult" role="status" hidden>
+                    <p><strong>Письмо подготовлено.</strong> Нажмите «Отправить» в почтовой программе — без этого заявка не дойдёт. Если программа не открылась, скопируйте текст и отправьте на <a href="mailto:mail@kristall-karelia.ru">mail@kristall-karelia.ru</a> или позвоните <a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a>.</p>
+                    <button type="button" class="link-btn" id="copyLetter">Скопировать текст</button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<dialog class="modal" id="objectModal" aria-labelledby="mTitle">
+    <div class="modal__body">
+        <button type="button" class="modal__close" data-close aria-label="Закрыть">×</button>
+        <div class="modal__photos" id="mPhotos"></div>
+        <p class="item-card__price" id="mPrice"></p>
+        <h3 id="mTitle"></h3>
+        <p class="item-card__addr" id="mAddr"></p>
+        <ul class="params" id="mParams"></ul>
+        <p id="mDesc"></p>
+        <div class="modal__cta">
+            <a class="btn btn--primary" href="tel:+78142555000">Позвонить</a>
+            <button type="button" class="btn btn--outline" id="mToForm">Оставить заявку</button>
+        </div>
+    </div>
+</dialog>
+
+<script src="../js/data.js"></script>
+<footer class="footer">
+    <div class="container footer__inner">
+        <div><img src="../images/crystal2026invert.svg" width="260" height="132" alt="Кристалл — недвижимость" loading="lazy"></div>
+        <div>
+            <h2>Разделы</h2>
+            <a href="../o-kompanii.html">О компании</a>
+            <a href="../index.html#tasks">Услуги</a>
+            <a href="../index.html#catalog">Объекты</a>
+            <a href="../index.html#contacts">Контакты</a>
+        </div>
+        <address>
+            <h2>Контакты</h2>
+            <p><a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a><br><a href="mailto:mail@kristall-karelia.ru">mail@kristall-karelia.ru</a><br>пн–пт 9:00–19:00</p>
+            <p>Филатов В.В.: <a href="https://t.me/VFilatov" target="_blank" rel="noopener">Telegram</a>, <a href="https://wa.me/79114000580" target="_blank" rel="noopener">WhatsApp</a></p>
+            <p>185035, Республика Карелия, г.&nbsp;Петрозаводск, ул.&nbsp;Ф.&nbsp;Энгельса, д.&nbsp;10, каб.&nbsp;309</p>
+        </address>
+    </div>
+    <p class="container footer__legal">ООО «Агентство недвижимости «Кристалл» · ИНН 1001147583 · ОГРН 1031000038805</p>
+    <div class="container footer__bottom">
+        <p>© <span id="year">2026</span> Агентство недвижимости «Кристалл». Информация на сайте не является публичной офертой.</p>
+        <a href="../privacy.html">Политика обработки персональных данных</a>
+    </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

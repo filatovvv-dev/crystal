@@ -152,6 +152,11 @@
         <div class="container">
             <h2 class="section-title">Объекты в продаже</h2>
             <p class="notice" id="demoNote" hidden>Сейчас каталог заполнен примерами объявлений. Актуальные предложения уточняйте по телефону <a href="tel:+78142555000">+7 8142 555-000</a>.</p>
+            <p class="catalog__links">Отдельные каталоги:
+                <a href="katalog/kvartiry.html">Квартиры</a>
+                <a href="katalog/doma.html">Дома и коттеджи</a>
+                <a href="katalog/uchastki.html">Земельные участки</a>
+            </p>
             <div class="filters" id="filters" role="group" aria-label="Тип объекта">
                 <button type="button" class="filter-btn is-active" data-type="all" aria-pressed="true">Все</button>
                 <button type="button" class="filter-btn" data-type="flat" aria-pressed="false">Квартиры</button>
@@ -159,6 +164,9 @@
                 <button type="button" class="filter-btn" data-type="land" aria-pressed="false">Участки</button>
                 <button type="button" class="filter-btn" data-type="commerce" aria-pressed="false">Коммерция</button>
             </div>
+            <div class="owner" data-owner="flat" hidden><p>Хотите продать свою квартиру? Получите консультацию по подготовке и организации продажи.</p><a class="btn btn--primary" href="uslugi/prodazha-kvartir.html">Продать квартиру с «Кристаллом»</a></div>
+            <div class="owner" data-owner="house" hidden><p>Хотите продать дом? Получите консультацию по подготовке и организации продажи.</p><a class="btn btn--primary" href="uslugi/prodazha-domov.html">Продать дом с «Кристаллом»</a></div>
+            <div class="owner" data-owner="land" hidden><p>Хотите продать участок? Получите консультацию по подготовке и организации продажи.</p><a class="btn btn--primary" href="uslugi/prodazha-uchastkov.html">Продать участок с «Кристаллом»</a></div>
             <div class="selects">
                 <label>Район <select id="district"><option value="">Любой</option></select></label>
                 <label>Цена <select id="maxPrice">
@@ -197,16 +205,18 @@
                 <h2 class="section-title section-title--left">Планируете продать недвижимость? Начните с&nbsp;консультации</h2>
                 <p>Расскажите, какой объект хотите продать и что важно учесть. Специалист «Кристалла» свяжется с вами, уточнит детали и расскажет о возможных следующих шагах.</p>
             </div>
-            <form class="form" id="leadForm" novalidate>
+            <form class="form" id="leadForm" data-topic="Консультация" novalidate>
+                <h3>Получите консультацию по продаже недвижимости</h3>
+                <p class="form__lead">Оставьте контакт — мы свяжемся с вами и уточним детали вашей задачи.</p>
                 <div class="form__group">
                     <label for="fName">Ваше имя *</label>
                     <input type="text" id="fName" autocomplete="name" required aria-describedby="eName">
-                    <span class="form__error" id="eName">Укажите имя</span>
+                    <span class="form__error" id="eName">Укажите имя: не менее двух букв</span>
                 </div>
                 <div class="form__group">
-                    <label for="fContact">Телефон или e-mail *</label>
+                    <label for="fContact">Телефон, e-mail или ник в Telegram *</label>
                     <input type="text" id="fContact" required aria-describedby="eContact">
-                    <span class="form__error" id="eContact">Укажите телефон (не менее 10 цифр) или e-mail</span>
+                    <span class="form__error" id="eContact">Укажите, как с вами связаться</span>
                 </div>
                 <div class="form__group">
                     <label for="fType">Что планируете продать?</label>
@@ -220,18 +230,22 @@
                     </select>
                 </div>
                 <div class="form__group">
-                    <label for="fMsg">Комментарий</label>
+                    <label for="fMsg">Комментарий (без паспортных данных)</label>
                     <textarea id="fMsg" rows="3"></textarea>
+                </div>
+                <div class="form__trap" aria-hidden="true">
+                    <label>Не заполняйте это поле <input type="text" id="fTrap" tabindex="-1" autocomplete="off"></label>
                 </div>
                 <div class="form__group">
                     <label class="form__agree"><input type="checkbox" id="fAgree" required aria-describedby="eAgree">
                         <span>Даю согласие на обработку персональных данных на условиях <a href="privacy.html">Политики</a> *</span></label>
-                    <span class="form__error" id="eAgree">Без согласия мы не можем принять заявку</span>
+                    <span class="form__error" id="eAgree">Отметьте согласие: без него мы не можем принять заявку</span>
                 </div>
-                <button type="submit" class="btn btn--primary btn--full">Получить консультацию</button>
+                <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
                 <p class="form__hint">Откроется ваша почтовая программа с готовым письмом — останется нажать «Отправить».</p>
+                <p class="form__alert" id="formAlert" role="alert" hidden></p>
                 <div class="form__result" id="formResult" role="status" hidden>
-                    <p><strong>Заявка ещё не отправлена.</strong> Отправьте письмо в почтовой программе. Если она не открылась, скопируйте текст и отправьте на <a href="mailto:mail@kristall-karelia.ru">mail@kristall-karelia.ru</a> или позвоните <a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a>.</p>
+                    <p><strong>Письмо подготовлено.</strong> Нажмите «Отправить» в почтовой программе — без этого заявка не дойдёт. Если программа не открылась, скопируйте текст и отправьте на <a href="mailto:mail@kristall-karelia.ru">mail@kristall-karelia.ru</a> или позвоните <a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a>.</p>
                     <button type="button" class="link-btn" id="copyLetter">Скопировать текст</button>
                 </div>
             </form>
@@ -296,6 +310,7 @@
         <address>
             <h2>Контакты</h2>
             <p><a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a><br><a href="mailto:mail@kristall-karelia.ru">mail@kristall-karelia.ru</a><br>пн–пт 9:00–19:00</p>
+            <p>Филатов В.В.: <a href="https://t.me/VFilatov" target="_blank" rel="noopener">Telegram</a>, <a href="https://wa.me/79114000580" target="_blank" rel="noopener">WhatsApp</a></p>
             <p>185035, Республика Карелия, г.&nbsp;Петрозаводск, ул.&nbsp;Ф.&nbsp;Энгельса, д.&nbsp;10, каб.&nbsp;309</p>
         </address>
     </div>
