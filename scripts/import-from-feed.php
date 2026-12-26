@@ -15,7 +15,7 @@ const FEEDS = [
     'http://cdn.otys.ru/xml/uy/4cbcc51a64cc10abd6ff3dbb27013978.xml',
     'http://cdn.otys.ru/xml/uy/4570fce14936d8b0fdb2d4f86cde33f3.xml',
 ];
-const CATALOGS = ['kvartiry', 'doma', 'uchastki', 'kommercheskaya', 'komnaty', 'arenda-kvartiry', 'arenda-kommercheskaya'];
+const CATALOGS = ['kvartiry', 'doma', 'uchastki', 'kommercheskaya', 'komnaty', 'arenda-kvartiry', 'arenda-kommercheskaya', 'garazhi'];
 const MAX_PHOTO_BYTES = 20_000_000;
 const MAX_SIDE = 1280;
 // в CRM одного сотрудника записывают по-разному: имя берём по номеру телефона
@@ -89,15 +89,15 @@ function number(string $value): ?float
     return is_numeric($value) && (float) $value > 0 ? (float) $value : null;
 }
 
-/** В какой каталог попадает объект; null — ни в один из семи */
+/** В какой каталог попадает объект; null — ни в один из восьми */
 function catalogFor(string $type, string $category, string $commercialType): ?string
 {
     $rent = (bool) preg_match('~аренда|rent~u', $type);
+    if (preg_match('~гараж|паркинг|машино-?мест|garage|parking~u', $category)) {
+        return $rent ? null : 'garazhi';
+    }
     if ($commercialType !== '' || preg_match('~коммерч|commercial~u', $category)) {
         return $rent ? 'arenda-kommercheskaya' : 'kommercheskaya';
-    }
-    if (preg_match('~гараж|garage~u', $category)) {
-        return null;
     }
     if (preg_match('~комнат|^room~u', $category)) {
         return $rent ? null : 'komnaty';
@@ -114,11 +114,10 @@ function catalogFor(string $type, string $category, string $commercialType): ?st
     return null;
 }
 
-/** Текст описания без разметки и кадастровых номеров */
+/** Текст описания без разметки */
 function description(string $raw): string
 {
     $plain = strip_tags(html_entity_decode($raw));
-    $plain = preg_replace('~кадастровый\s+номер[^\d\n]{0,30}\d{2}:\d{2}:\d+:\d+\.?~iu', '', $plain);
     return trim(preg_replace(['~[ \t]+~', '~[ \t]+\n~', '~\n{3,}~'], [' ', "\n", "\n\n"], str_replace("\r", '', $plain)));
 }
 
@@ -133,7 +132,7 @@ function parseOffer(SimpleXMLElement $offer): array
     $status = preg_match('~\bsold\b|продан~u', $state) ? 'sold'
         : (preg_match('~\brented\b|сдан[оа]?(?![а-я])~u', $state) ? 'rented' : 'active');
 
-    // Номер квартиры, кадастровый номер и ссылка на объявление намеренно не сохраняются
+    // Номер квартиры и ссылка на объявление намеренно не сохраняются
     $street = trim(preg_replace('~,?\s*(кв\.?|квартира)\s*\d+\w?~iu', '', text($offer, 'location/address')));
     $address = implode(', ', array_filter(array_unique([
         text($offer, 'location/locality-name'),
@@ -162,6 +161,11 @@ function parseOffer(SimpleXMLElement $offer): array
     if ($floors && $catalog === 'doma') $params[] = "этажей: $floors";
     if ($t = text($offer, 'building-type')) $params[] = $t;
     if ($t = text($offer, 'lot-type')) $params[] = $t;
+    if ($catalog === 'garazhi') {
+        if ($t = text($offer, 'garage-name')) $params[] = (text($offer, 'garage-type') === 'garage' ? 'ГСК ' : '') . "«{$t}»";
+        if (text($offer, 'cellar') === '1') $params[] = 'подвал';
+        if (text($offer, 'electricity-supply') === '1') $params[] = 'электричество';
+    }
 
     $subject = match (true) {
         str_ends_with((string) $catalog, 'kvartiry') => $rooms ? "$rooms-комнатная квартира" : 'Квартира',
@@ -204,6 +208,7 @@ function parseOffer(SimpleXMLElement $offer): array
         'area' => $area,
         'lotArea' => $lot,
         'params' => $params,
+        'cadastralNumber' => text($offer, 'cadastral-number'),
         'description' => description(text($offer, 'description')),
         'agent' => $agent,
         'date' => substr(text($offer, 'creation-date'), 0, 10),

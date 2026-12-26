@@ -1,28 +1,22 @@
 {
     "feeds": [
         {
-            "source": "http://cdn.otys.ru/xml/uy/b22bbc20185e1e3a617971ef7a144bb7.xml",
+            "source": "4570fce14936d8b0fdb2d4f86cde33f3.xml",
+            "offers": 8
+        },
+        {
+            "source": "4cbcc51a64cc10abd6ff3dbb27013978.xml",
+            "offers": 8
+        },
+        {
+            "source": "b22bbc20185e1e3a617971ef7a144bb7.xml",
             "offers": 4
-        },
-        {
-            "source": "http://cdn.otys.ru/xml/uy/4cbcc51a64cc10abd6ff3dbb27013978.xml",
-            "offers": 8
-        },
-        {
-            "source": "http://cdn.otys.ru/xml/uy/4570fce14936d8b0fdb2d4f86cde33f3.xml",
-            "offers": 8
         }
     ],
     "duplicates": [],
-    "skipped": [
-        {
-            "id": "987",
-            "reason": "нет подходящего каталога (гараж)",
-            "title": "Гараж, 53,4 м²"
-        }
-    ],
+    "skipped": [],
     "failedPhotos": [],
-    "generatedAt": "2026-12-26T11:31:38+00:00",
+    "generatedAt": "2026-12-26T14:19:49+00:00",
     "catalogs": {
         "kvartiry": {
             "total": 9,
@@ -57,6 +51,11 @@
         "arenda-kommercheskaya": {
             "total": 0,
             "shown": 0,
+            "hidden": 0
+        },
+        "garazhi": {
+            "total": 1,
+            "shown": 1,
             "hidden": 0
         }
     }
