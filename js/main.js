@@ -75,7 +75,7 @@
                 "Имя: " + name.value.trim(),
                 "Связаться: " + value,
                 "Тема: " + topic,
-                "Что планирую продать: " + ($("fType").value || "не указано"),
+                ($("fType").dataset.letter || "Что планирую продать") + ": " + ($("fType").value || "не указано"),
                 "Комментарий: " + ($("fMsg").value.trim() || "—"),
                 "",
                 "Даю согласие на обработку персональных данных (https://kristall-karelia.ru/privacy.html)."
