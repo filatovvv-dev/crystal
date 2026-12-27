@@ -272,3 +272,12 @@ body:has(.modal[open]) { overflow: hidden; }
     .hero__contacts { margin-top: .7rem; gap: .2rem 1rem; font-size: .88rem; }
     .hero__phone { font-size: 1.25rem; }
 }
+
+/* ---------- Ипотека: калькулятор и ссылки банков ---------- */
+.calc iframe { display: block; width: 100%; max-width: 100%; border: 0; background: #fff; }
+.calc__title { margin: 28px 0 12px; text-align: center; }
+.bank-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; list-style: none; padding: 0; }
+.bank-links a { display: block; padding: 10px 18px; border: 1px solid #992B2B; border-radius: 6px; background: #fff; }
+.section-action { text-align: center; }
+.nav a { white-space: nowrap; }
+@media (min-width: 1101px) and (max-width: 1279px) { .nav { gap: .85rem; font-size: .86rem; } }
