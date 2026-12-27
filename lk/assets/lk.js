@@ -6,6 +6,9 @@ document.addEventListener("click", e => {
     if (copy) {
         const input = document.getElementById(copy.dataset.copy);
         input.select();
-        navigator.clipboard.writeText(input.value).then(() => { copy.textContent = "Скопировано"; });
+        const done = () => { copy.textContent = "Скопировано"; };
+        // navigator.clipboard есть только на HTTPS; на тестовом HTTP-домене копируем по-старому
+        if (navigator.clipboard) navigator.clipboard.writeText(input.value).then(done);
+        else if (document.execCommand("copy")) done();
     }
 });
