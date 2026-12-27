@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/** Telegram как канал входа выключен, пока это явно не разрешено в config.local.php */
+function telegram_enabled(): bool
+{
+    return (bool) config('telegram_enabled', false) && (string) config('telegram_token') !== '';
+}
+
 /** Вызов Bot API; null — недоступен или вернул ошибку */
 function telegram(string $method, array $params = []): ?array
 {
@@ -11,8 +17,8 @@ function telegram(string $method, array $params = []): ?array
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => http_build_query($params),
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_CONNECTTIMEOUT => 5,
-        CURLOPT_TIMEOUT => 8,
+        CURLOPT_CONNECTTIMEOUT => 2,
+        CURLOPT_TIMEOUT => 4,
     ]);
     $body = curl_exec($curl);
     $data = is_string($body) ? json_decode($body, true) : null;

@@ -10,7 +10,7 @@ $select = function (string $name, string $label, array $options, mixed $current)
     echo '</select></label>';
 };
 ?>
-<h1><?= $o['id'] ? 'Объект lk-' . $o['id'] : 'Новый объект' ?></h1>
+<h1><?= $o['id'] ? 'Объект ' . e(public_id($o + ['external_id' => null])) : 'Новый объект' ?></h1>
 <?php if ($errors): ?><div class="errors" role="alert"><?php foreach ($errors as $error): ?><p><?= e($error) ?></p><?php endforeach ?><p>Фотографии выберите ещё раз.</p></div><?php endif ?>
 <form method="post" action="<?= $base ?>api/objects.php" enctype="multipart/form-data">
     <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $o['id'] ?>">
@@ -21,7 +21,8 @@ $select = function (string $name, string $label, array $options, mixed $current)
         <?php if ($user['role'] === 'admin') $select('agent_id', 'Сотрудник', array_column(q('SELECT id, name FROM users WHERE is_active = 1 ORDER BY name')->fetchAll(), 'name', 'id'), $o['agent_id']); ?>
     </fieldset>
     <fieldset class="card grid"><legend>Адрес</legend>
-        <?php $input('locality', 'Населённый пункт', $o['locality']); $input('district', 'Район', $o['district'], 'placeholder="район Кукковка"');
+        <?php $input('locality', 'Населённый пункт', $o['locality']); $input('district', 'Район города', $o['district'], 'placeholder="район Кукковка"');
+        $input('county', 'Район республики (если не Петрозаводск)', $d['county'] ?? '', 'placeholder="Прионежский район"');
         $input('address', 'Улица и дом (без номера квартиры)', $o['address']); $input('cadastral', 'Кадастровый номер', $d['cadastral'] ?? '');
         $input('lat', 'Широта', $d['lat'] ?? ''); $input('lon', 'Долгота', $d['lon'] ?? ''); ?>
     </fieldset>
@@ -32,7 +33,10 @@ $select = function (string $name, string $label, array $options, mixed $current)
         $input('floors', 'Этажей в доме', $o['floors'], 'inputmode="numeric"'); $input('built_year', 'Год постройки', $d['built_year'] ?? '', 'inputmode="numeric"');
         $input('building_type', 'Тип дома (материал)', $d['building_type'] ?? ''); $input('renovation', 'Состояние, ремонт', $d['renovation'] ?? '');
         $select('commercial_type', 'Вид коммерческой', ['' => '—'] + COMMERCIAL, $d['commercial_type'] ?? '');
-        $select('lot_type', 'Категория участка', LOT_TYPES, $d['lot_type'] ?? ''); $select('garage_type', 'Вид гаража', GARAGE_TYPES, $d['garage_type'] ?? 'garage'); ?>
+        $select('lot_type', 'Категория участка', LOT_TYPES, $d['lot_type'] ?? ''); $select('garage_type', 'Вид гаража', GARAGE_TYPES, $d['garage_type'] ?? 'garage');
+        $input('garage_name', 'Гаражный кооператив / паркинг', $d['garage_name'] ?? ''); ?>
+        <label class="check"><input type="checkbox" name="cellar" value="1"<?= !empty($d['cellar']) ? ' checked' : '' ?>> Гараж: есть подвал</label>
+        <label class="check"><input type="checkbox" name="electricity" value="1"<?= !empty($d['electricity']) ? ' checked' : '' ?>> Гараж: есть электричество</label>
     </fieldset>
     <fieldset class="card"><legend>Описание и фото</legend>
         <label>Описание <textarea name="description" rows="8" maxlength="6000"><?= e($o['description']) ?></textarea></label>

@@ -6,6 +6,7 @@ return [
     // любая длинная случайная строка (не меняйте после запуска)
     'secret' => '',
 
+    'telegram_enabled' => false,                     // true — слать коды в Telegram (с 1gb.ru он недоступен)
     'telegram_token' => '',
     'telegram_bot_name' => '',                       // имя бота без @
     'telegram_api_base' => 'https://api.telegram.org',

@@ -7,7 +7,8 @@ $users = $user['role'] === 'admin' ? q('SELECT * FROM users WHERE is_active = 1 
 <?php foreach ($users as $u): $count = (int) q("SELECT COUNT(*) FROM objects WHERE agent_id = ? AND status = 'active' AND export_yandex = 1", [$u['id']])->fetchColumn(); ?>
 <section class="card">
     <h2><?= e($u['name']) ?></h2>
-    <p>Объявлений в фиде: <b><?= $count ?></b></p>
+    <?php if (!is_file(feed_path($u))) rebuild_user_feeds((int) $u['id']); ?>
+    <p>Объявлений в фиде: <b><?= $count ?></b> · файл <b><?= e(feed_name($u)) ?></b></p>
     <label>Ссылка на фид <input readonly value="<?= e(feed_url($u)) ?>" id="feed<?= $u['id'] ?>"></label>
     <form method="post" action="api/users.php" class="row">
         <?= csrf_field() ?><input type="hidden" name="id" value="<?= $u['id'] ?>">

@@ -1,4 +1,4 @@
-/* ============ Каталоги: объекты из data/*.json ============ */
+/* ============ Каталоги: объекты из личного кабинета ============ */
 (function () {
     "use strict";
 
@@ -110,10 +110,18 @@
     const load = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const source = grid.dataset.source + ".json";
 
-    // объекты из фидов (data/) и добавленные в личном кабинете (lk/); второго файла может не быть
-    Promise.all([load(root + "data/" + source), load(root + "lk/feeds/public/" + source).catch(() => null)])
-        .then(([data, own]) => {
-            if (own) data = { generatedAt: data.generatedAt || (own.items.length ? own.generatedAt : null), items: [...own.items, ...data.items] };
+    // Источник — личный кабинет (lk/). Пока перенос объектов не выполнен (нет отметки exclusive),
+    // добавляются прежние объекты из data/; совпадающие номера не повторяются.
+    load(root + "lk/feeds/public/" + source).catch(() => null)
+        .then(own => {
+            if (own && own.exclusive) return own;
+            return load(root + "data/" + source).then(data => {
+                if (!own) return data;
+                const ids = new Set(own.items.map(o => o.id));
+                return { generatedAt: data.generatedAt || own.generatedAt, items: [...own.items, ...data.items.filter(o => !ids.has(o.id))] };
+            });
+        })
+        .then(data => {
             items = data.items.filter(o => o.status === "active");
             if (!items.length) {
                 return status(data.generatedAt ? "Сейчас объектов в этом разделе нет. Позвоните нам — поможем с поиском." : "Каталог обновляется. Актуальные предложения уточняйте по телефону +7 8142 555-000.");

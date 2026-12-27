@@ -20,11 +20,16 @@ if ($action !== 'save') deny('Неизвестное действие.');
 
 [$fields, $errors] = object_from_post($user);
 if ($errors) {
-    render('object', ['object' => $fields + ['id' => $id], 'errors' => $errors, 'page' => 'objects'], '../');
+    render('object', ['object' => $fields + ['id' => $id, 'external_id' => $object['external_id'] ?? null], 'errors' => $errors, 'page' => 'objects'], '../');
     exit;
 }
 
 $fields['updated_at'] = date('c');
+if ($object) {
+    // то, чего нет в форме, при сохранении не теряется
+    $keep = array_intersect_key(extra($object), ['yandex_extra' => 1, 'yandex_extra_type' => 1]);
+    $fields['data_json'] = json_encode(json_decode($fields['data_json'], true) + $keep, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+}
 if ($object) {
     $set = implode(', ', array_map(fn($k) => "$k = ?", array_keys($fields)));
     q("UPDATE objects SET $set WHERE id = ?", [...array_values($fields), $id]);
