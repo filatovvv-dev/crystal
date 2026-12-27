@@ -274,10 +274,21 @@ body:has(.modal[open]) { overflow: hidden; }
 }
 
 /* ---------- Ипотека: калькулятор и ссылки банков ---------- */
-.calc iframe { display: block; width: 100%; max-width: 100%; border: 0; background: #fff; }
+.calculator-wrap { padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+.calculator-wrap iframe { display: block; width: 100%; max-width: 100%; border: 0; }
+.calculator-note { max-width: 640px; margin: 0 auto; text-align: center; }
+.calculator-note .btn { margin-top: 1rem; white-space: normal; }
 .calc__title { margin: 28px 0 12px; text-align: center; }
 .bank-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; list-style: none; padding: 0; }
 .bank-links a { display: block; padding: 10px 18px; border: 1px solid #992B2B; border-radius: 6px; background: #fff; }
 .section-action { text-align: center; }
 .nav a { white-space: nowrap; }
 @media (min-width: 1101px) and (max-width: 1279px) { .nav { gap: .85rem; font-size: .86rem; } }
+
+/* ---------- Согласие на cookie ---------- */
+.cookie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 200; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.5rem; padding: .8rem 4%; background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(60, 20, 20, .12); font-size: .85rem; line-height: 1.45; }
+.cookie p { max-width: 760px; }
+.cookie__actions { display: flex; gap: .6rem; }
+.cookie button { min-width: 130px; padding: .55rem 1rem; font: 700 .9rem var(--head); color: var(--brand); background: #fff; border: 2px solid var(--brand); border-radius: var(--radius); cursor: pointer; }
+.cookie button:hover { background: var(--soft); }
+.cookie-settings { padding: 0; font: inherit; color: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; }
