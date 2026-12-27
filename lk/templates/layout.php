@@ -32,6 +32,6 @@ $notice = $user ? take_flash() : '';
     <?php if ($notice): ?><p class="notice" role="status"><?= e($notice) ?></p><?php endif ?>
     <?= $content ?>
 </main>
-<script src="<?= $base ?>assets/lk.js"></script>
+<script src="<?= $base ?>assets/lk.js?v=2"></script>
 </body>
 </html>
