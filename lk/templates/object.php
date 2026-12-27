@@ -44,7 +44,8 @@ $select = function (string $name, string $label, array $options, mixed $current)
         <?php endforeach ?></div>
         <?php endif ?>
         <label>Добавить фото (JPG, PNG, WebP; до <?= MAX_PHOTOS ?> на объект; перед отправкой уменьшаются автоматически)
-            <input type="file" name="photos[]" multiple accept="image/jpeg,image/png,image/webp" data-resize="<?= (int) ini_get('max_file_uploads') ?>"></label>
+            <input type="file" name="photos[]" multiple accept="image/jpeg,image/png,image/webp" data-resize="<?= (int) ini_get('max_file_uploads') ?>"
+                data-max-file="<?= ini_parse_quantity(ini_get('upload_max_filesize')) ?>" data-max-total="<?= ini_parse_quantity(ini_get('post_max_size')) ?>"></label>
         <p id="photoNote" role="status"></p>
         <?php $input('video', 'Ссылка на видео', $d['video'] ?? '', 'type="url"'); ?>
     </fieldset>

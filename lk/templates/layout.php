@@ -14,7 +14,7 @@ $notice = $user ? take_flash() : '';
     <title><?= e($title) ?> — «Кристалл»</title>
     <link rel="icon" type="image/svg+xml" href="<?= $base ?>../images/favicon.svg">
     <link rel="stylesheet" href="<?= $base ?>../css/fonts.css">
-    <link rel="stylesheet" href="<?= $base ?>assets/lk.css">
+    <link rel="stylesheet" href="<?= $base ?>assets/lk.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -32,6 +32,6 @@ $notice = $user ? take_flash() : '';
     <?php if ($notice): ?><p class="notice" role="status"><?= e($notice) ?></p><?php endif ?>
     <?= $content ?>
 </main>
-<script src="<?= $base ?>assets/lk.js?v=2"></script>
+<script src="<?= $base ?>assets/lk.js?v=3"></script>
 </body>
 </html>

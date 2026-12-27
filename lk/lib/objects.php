@@ -128,8 +128,12 @@ function add_photos(int $objectId, array $files): array
         $code = $files['error'][$i];
         if ($code === UPLOAD_ERR_NO_FILE) continue;
         $name = cut((string) $files['name'][$i], 80);
+        if ($code === UPLOAD_ERR_INI_SIZE || $code === UPLOAD_ERR_FORM_SIZE) {
+            $errors[] = "Фото «{$name}» не загружено: оно больше лимита сервера (" . ini_get('upload_max_filesize') . ' на файл).';
+            continue;
+        }
         if ($code !== UPLOAD_ERR_OK || !is_uploaded_file($tmp)) {
-            $errors[] = "$name: файл не загрузился (возможно, слишком большой).";
+            $errors[] = "Фото «{$name}» не загружено: ошибка передачи (код $code). Попробуйте ещё раз.";
             continue;
         }
         if ($count >= MAX_PHOTOS) {

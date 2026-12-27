@@ -34,14 +34,32 @@ if (photos) {
     photos.addEventListener("change", async () => {
         save.disabled = true;
         note.textContent = "Готовим фото…";
+        note.className = "";
         const result = new DataTransfer();
-        // файл, который браузер не смог прочитать, уходит как есть: сервер объяснит причину отказа
-        for (const file of photos.files) result.items.add(await shrink(file).catch(() => file));
+        const maxFile = Number(photos.dataset.maxFile);
+        const maxCount = Number(photos.dataset.resize);
+        // запас под остальные поля формы
+        const maxTotal = Number(photos.dataset.maxTotal) - 100 * 1024;
+        const mb = bytes => (bytes / 1048576).toFixed(1).replace(".", ",") + " МБ";
+        const rejected = [];
+        let total = 0;
+        for (const original of photos.files) {
+            // файл, который браузер не смог прочитать, проверяется и уходит как есть
+            const file = await shrink(original).catch(() => original);
+            if (maxFile && file.size > maxFile) {
+                rejected.push(`${original.name}: ${mb(file.size)}, а сервер принимает файл не больше ${mb(maxFile)}. Сохраните фото в JPG меньшего размера.`);
+            } else if (result.files.length >= maxCount || (maxTotal > 0 && total + file.size > maxTotal)) {
+                rejected.push(`${original.name}: не помещается в одну отправку. Сохраните объект и добавьте это фото ещё раз.`);
+            } else {
+                result.items.add(file);
+                total += file.size;
+            }
+        }
         photos.files = result.files;
-        const max = Number(photos.dataset.resize);
-        note.textContent = result.files.length > max
-            ? `За один раз сервер примет не больше ${max} фото: сохраните и добавьте остальные.`
-            : `Готово к загрузке: ${result.files.length}.`;
+        const lines = [`Готово к загрузке: ${result.files.length}.`];
+        if (rejected.length) lines.push(`Не будут загружены: ${rejected.length}.`, ...rejected);
+        note.textContent = lines.join("\n");
+        note.className = rejected.length ? "errors" : "";
         save.disabled = false;
     });
 }

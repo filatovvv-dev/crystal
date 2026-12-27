@@ -5,6 +5,9 @@ $bot = (string) config('telegram_bot_name');
 <h1>Профиль</h1>
 <section class="card narrow">
     <p><b><?= e($user['name']) ?></b><br><?= e($user['email']) ?><br><?= e($user['phone']) ?></p>
+    <?php if ((string) config('telegram_token') === ''): ?>
+    <p>Коды входа приходят на почту.</p>
+    <?php else: ?>
     <h2>Коды входа в Telegram</h2>
     <p><?= $chat ? 'Telegram привязан: коды приходят туда.' : 'Telegram не привязан: коды приходят на почту.' ?></p>
     <?php if ($bindCode): ?>
@@ -18,4 +21,5 @@ $bot = (string) config('telegram_bot_name');
         <button class="btn btn--light" name="action" value="bind_check">Проверить</button>
         <?php if ($chat): ?><button class="link" name="action" value="unbind">Отвязать</button><?php endif ?>
     </form>
+    <?php endif ?>
 </section>
