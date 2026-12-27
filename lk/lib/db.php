@@ -68,7 +68,7 @@ function migrate(PDO $pdo): void
 }
 
 // коды сотрудников для имён фидов (yandex_<код>.xml); меняются в разделе «Сотрудники»
-const STAFF_CODES = ['79114000580' => 'fvv', '79217268530' => 'pav', '79217260226' => 'svy'];
+const STAFF_CODES = ['79114000580' => 'vvf', '79217268530' => 'prav', '79217260226' => 'svy'];
 
 function upgrade_v2(PDO $pdo): void
 {
