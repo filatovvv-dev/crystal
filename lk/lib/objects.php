@@ -12,8 +12,9 @@ const LOT_TYPES = ['' => '—', 'ИЖС' => 'ИЖС', 'садоводство' =
 const GARAGE_TYPES = ['garage' => 'Гараж', 'box' => 'Бокс', 'parking place' => 'Машино-место'];
 // дополнительные поля, которые хранятся в data_json: имя => предельная длина
 const EXTRA = ['living_area' => 10, 'kitchen_area' => 10, 'built_year' => 4, 'renovation' => 60, 'building_type' => 40, 'cadastral' => 40,
-    'lat' => 20, 'lon' => 20, 'video' => 200, 'commercial_type' => 30, 'lot_type' => 30, 'garage_type' => 30, 'contact_name' => 80, 'contact_phone' => 30, 'haggle' => 1];
-const MAX_PHOTOS = 30;
+    'lat' => 20, 'lon' => 20, 'video' => 200, 'commercial_type' => 30, 'lot_type' => 30, 'garage_type' => 30, 'contact_name' => 80, 'contact_phone' => 30, 'haggle' => 1,
+    'county' => 80, 'garage_name' => 80, 'cellar' => 1, 'electricity' => 1];
+const MAX_PHOTOS = 40;
 
 /** Каталог публичного сайта или null, если такого раздела нет */
 function catalog_of(array $o): ?string

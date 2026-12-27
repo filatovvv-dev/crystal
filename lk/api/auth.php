@@ -18,6 +18,7 @@ if ($action === 'verify') {
 }
 
 $user = require_post_user();
+if (str_starts_with($action, 'bind_') && !telegram_enabled()) redirect('../index.php?page=profile');
 switch ($action) {
     case 'logout':
         logout();

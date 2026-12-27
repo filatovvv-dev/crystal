@@ -6,9 +6,29 @@ function site_url(): string
     return rtrim((string) config('site_url'), '/');
 }
 
-function feed_url(array $user): string
+/** Имя файла фида: {площадка}_{код сотрудника}.xml */
+function feed_name(array $user, string $platform = 'yandex'): string
 {
-    return site_url() . "/lk/feeds/{$user['feed_token']}/yandex.xml";
+    return "{$platform}_{$user['code']}.xml";
+}
+
+function feed_path(array $user, string $platform = 'yandex'): string
+{
+    return LK_DIR . "/feeds/{$user['feed_token']}/" . feed_name($user, $platform);
+}
+
+function feed_url(array $user, string $platform = 'yandex'): string
+{
+    return site_url() . "/lk/feeds/{$user['feed_token']}/" . feed_name($user, $platform);
+}
+
+/** Удаляет фиды Яндекса со старыми именами (после смены кода, ссылки или отключения) */
+function drop_feeds(string $token, string $keep = ''): void
+{
+    $dir = LK_DIR . "/feeds/$token";
+    foreach (array_merge(glob("$dir/yandex_*.xml") ?: [], ["$dir/yandex.xml"]) as $file) {
+        if (basename($file) !== $keep && is_file($file)) @unlink($file);
+    }
 }
 
 function write_atomic(string $file, string $content): void
@@ -68,7 +88,7 @@ function yandex_offer(array $o, array $agent): string
     if ($type === 'land') $x .= xml_node('lot-type', $d['lot_type'] ?? '');
     $x .= xml_node('cadastral-number', $d['cadastral'] ?? '');
     $x .= xml_node('creation-date', $o['created_at']) . xml_node('last-update-date', $o['updated_at']);
-    $x .= xml_group('location', xml_node('country', 'Россия') . xml_node('region', 'Республика Карелия')
+    $x .= xml_group('location', xml_node('country', 'Россия') . xml_node('region', 'Республика Карелия') . xml_node('district', $d['county'] ?? '')
         . xml_node('locality-name', $o['locality']) . xml_node('sub-locality-name', $o['district'])
         . xml_node('address', $o['address']) . xml_node('latitude', $d['lat'] ?? '') . xml_node('longitude', $d['lon'] ?? ''));
     $x .= xml_group('sales-agent', xml_node('category', 'агентство') . xml_node('organization', 'Кристалл')
@@ -80,11 +100,29 @@ function yandex_offer(array $o, array $agent): string
     $x .= xml_area('lot-area', $o['lot_area'], 'сотка');
     $x .= xml_node('rooms', $o['rooms']) . xml_node('floor', $o['floor']) . xml_node('floors-total', $o['floors']);
     $x .= xml_node('built-year', $d['built_year'] ?? '') . xml_node('building-type', $d['building_type'] ?? '');
-    $x .= xml_node('renovation', $d['renovation'] ?? '') . xml_node('video-review', $d['video'] ?? '');
+    $x .= xml_node('renovation', $d['renovation'] ?? '');
+    $x .= xml_group('video-review', xml_node(str_contains($d['video'] ?? '', 'youtu') ? 'youtube-video-review-url' : 'video-review-url', $d['video'] ?? ''));
+    if ($type === 'garage') {
+        $x .= xml_node('garage-name', $d['garage_name'] ?? '') . xml_node('cellar', empty($d['cellar']) ? '' : '1');
+        if (!empty($d['electricity'])) $x .= xml_node('electricity-supply', '1');
+    }
+    // сведения из CRM, которых нет в форме: переносятся в фид, пока не изменён тип объекта
+    if (($d['yandex_extra_type'] ?? '') === $type) {
+        foreach ($d['yandex_extra'] ?? [] as $tag => $value) {
+            if ($type === 'garage' && $tag === 'electricity-supply') continue;
+            $x .= xml_node($tag, $value);
+        }
+    }
     $x .= xml_node('description', $o['description']);
     foreach (photos_of((int) $o['id']) as $photo) $x .= xml_node('image', site_url() . '/lk/' . $photo['path']);
 
-    return "<offer internal-id=\"lk-{$o['id']}\">\n$x</offer>\n";
+    return '<offer internal-id="' . e(public_id($o)) . "\">\n$x</offer>\n";
+}
+
+/** Перенесённые объекты сохраняют номер из CRM: для Яндекса это те же объявления */
+function public_id(array $o): string
+{
+    return ($o['external_id'] ?? '') !== '' && $o['external_id'] !== null ? $o['external_id'] : 'lk-' . $o['id'];
 }
 
 /** Персональный фид: только опубликованные объекты сотрудника с отметкой «Яндекс» */
@@ -92,9 +130,9 @@ function rebuild_user_feed(int $userId): void
 {
     $agent = q('SELECT * FROM users WHERE id = ?', [$userId])->fetch();
     if (!$agent) return;
-    $file = LK_DIR . "/feeds/{$agent['feed_token']}/yandex.xml";
+    $file = feed_path($agent);
     if (!$agent['is_active']) {
-        @unlink($file);
+        drop_feeds($agent['feed_token']);
         return;
     }
     $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<realty-feed xmlns=\"http://webmaster.yandex.ru/schemas/feed/realty/2010-06\">\n"
@@ -103,6 +141,7 @@ function rebuild_user_feed(int $userId): void
     foreach ($rows->fetchAll() as $o) $xml .= yandex_offer($o, $agent);
     write_atomic($file, $xml . "</realty-feed>\n");
     @touch(dirname($file) . '/index.html');
+    drop_feeds($agent['feed_token'], basename($file));
 }
 
 /** Объекты кабинета для публичных каталогов: lk/feeds/public/<каталог>.json */
@@ -121,13 +160,18 @@ function rebuild_public_catalogs(): void
         if ($o['floor'] && !in_array($catalog, ['uchastki', 'doma'], true)) $params[] = $o['floor'] . ($o['floors'] ? "/{$o['floors']}" : '') . ' этаж';
         if ($o['floors'] && $catalog === 'doma') $params[] = "этажей: {$o['floors']}";
         if (!empty($d['building_type'])) $params[] = $d['building_type'];
-        if ($o['type'] === 'land' && !empty($d['lot_type'])) $params[] = $d['lot_type'];
+        if (!empty($d['lot_type'])) $params[] = $d['lot_type'];
+        if ($o['type'] === 'garage') {
+            if (!empty($d['garage_name'])) $params[] = (($d['garage_type'] ?? 'garage') === 'garage' ? 'ГСК ' : '') . "«{$d['garage_name']}»";
+            if (!empty($d['cellar'])) $params[] = 'подвал';
+            if (!empty($d['electricity'])) $params[] = 'электричество';
+        }
         $lists[$catalog][] = [
-            'id' => 'lk-' . $o['id'],
+            'id' => public_id($o),
             'status' => 'active',
             'title' => title_of($o),
             'address' => implode(', ', array_filter([$o['locality'], $o['district'], $o['address']])),
-            'district' => $o['district'] ?: $o['locality'],
+            'district' => $o['district'] ?: (($d['county'] ?? '') ?: $o['locality']),
             'price' => (int) $o['price'],
             'currency' => 'RUB',
             'period' => $o['deal'] === 'rent' ? 'month' : '',
@@ -141,8 +185,10 @@ function rebuild_public_catalogs(): void
             'photos' => array_map(fn($p) => 'lk/' . $p['path'], photos_of((int) $o['id'])),
         ];
     }
+    // после переноса объектов кабинет — единственный источник: каталоги больше не читают data/
+    $exclusive = setting('migrated') === '1';
     foreach ($lists as $name => $items) {
-        write_atomic(LK_DIR . "/feeds/public/$name.json", json_encode(['generatedAt' => date('c'), 'items' => $items],
+        write_atomic(LK_DIR . "/feeds/public/$name.json", json_encode(['generatedAt' => date('c'), 'exclusive' => $exclusive, 'items' => $items],
             JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE));
     }
 }

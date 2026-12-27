@@ -13,7 +13,9 @@ function db(): PDO
     ]);
     $pdo->exec('PRAGMA busy_timeout = 5000');
     $pdo->exec('PRAGMA foreign_keys = ON');
-    if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() < 1) migrate($pdo);
+    $version = (int) $pdo->query('PRAGMA user_version')->fetchColumn();
+    if ($version < 1) migrate($pdo);
+    if ($version < 2) upgrade_v2($pdo);
     return $pdo;
 }
 
@@ -63,6 +65,45 @@ function migrate(PDO $pdo): void
     }
     $pdo->exec('PRAGMA user_version = 1');
     $pdo->exec('COMMIT');
+}
+
+// коды сотрудников для имён фидов (yandex_<код>.xml); меняются в разделе «Сотрудники»
+const STAFF_CODES = ['79114000580' => 'vvf', '79217268530' => 'prav', '79217260226' => 'svy'];
+
+function upgrade_v2(PDO $pdo): void
+{
+    $pdo->exec('BEGIN IMMEDIATE');
+    if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() >= 2) {
+        $pdo->exec('COMMIT');
+        return;
+    }
+    $pdo->exec("ALTER TABLE users ADD COLUMN code TEXT NOT NULL DEFAULT ''");
+    $pdo->exec('ALTER TABLE objects ADD COLUMN external_id TEXT');
+    $pdo->exec('CREATE UNIQUE INDEX objects_external ON objects(external_id)');
+    $update = $pdo->prepare('UPDATE users SET code = ? WHERE id = ?');
+    $taken = [];
+    foreach ($pdo->query('SELECT id, phone FROM users ORDER BY id')->fetchAll() as $u) {
+        $code = STAFF_CODES[preg_replace('~\D~', '', $u['phone'])] ?? 'u' . $u['id'];
+        if (isset($taken[$code])) $code = 'u' . $u['id'];
+        $taken[$code] = true;
+        $update->execute([$code, $u['id']]);
+    }
+    $pdo->exec('CREATE UNIQUE INDEX users_code ON users(code) WHERE code != \'\'');
+    $pdo->exec('PRAGMA user_version = 2');
+    $pdo->exec('COMMIT');
+}
+
+/** Свободный код для нового сотрудника */
+function free_code(int $userId): string
+{
+    $code = 'u' . $userId;
+    while (q('SELECT 1 FROM users WHERE code = ? AND id != ?', [$code, $userId])->fetchColumn()) $code .= 'x';
+    return $code;
+}
+
+function setting(string $name): string
+{
+    return (string) q('SELECT value FROM settings WHERE name = ?', [$name])->fetchColumn();
 }
 
 /** Не больше $max событий $name за $window секунд; при успехе событие записывается */

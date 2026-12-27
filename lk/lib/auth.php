@@ -36,7 +36,7 @@ function request_login_code(string $email): string
         $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         $text = "Код для входа в личный кабинет «Кристалла»: $code\nДействует 10 минут. Если вы не запрашивали код, ничего не делайте.";
         $channel = 'telegram';
-        $sent = $user['telegram_chat_id'] && telegram('sendMessage', ['chat_id' => $user['telegram_chat_id'], 'text' => $text]);
+        $sent = telegram_enabled() && $user['telegram_chat_id'] && telegram('sendMessage', ['chat_id' => $user['telegram_chat_id'], 'text' => $text]);
         if (!$sent) {
             $channel = 'email';
             $sent = send_mail($user['email'], 'Код для входа в личный кабинет', $text);
