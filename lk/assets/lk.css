@@ -23,5 +23,6 @@ ul.card{list-style:none}
 .badge{font-size:.75rem;padding:2px 8px;border-radius:10px;background:#eee7e6}.badge--active{background:#dff1df}
 .notice{background:#eef6ee;border:1px solid #bfdcbf;padding:10px 14px;border-radius:6px}
 .errors{background:#fbeaea;border:1px solid #e3b4b4;padding:10px 14px;border-radius:6px}
+#photoNote{white-space:pre-line}
 .photos{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}.photos figure{margin:0;width:140px}.photos img{width:140px;height:100px;object-fit:cover;border-radius:6px}
 .code{font:700 1.3rem monospace;user-select:all}
