@@ -1,9 +1,9 @@
-# настройки с паролями не отдаются по HTTP; остальная папка lk/ открыта
-<Files "config.local.php">
+# Закрыты только настройки с паролями (и их копии) и .user.ini; остальная папка lk/ открыта.
+<FilesMatch "^(config\.local\.php.*|\.user\.ini)$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
     <IfModule !mod_authz_core.c>
         Deny from all
     </IfModule>
-</Files>
+</FilesMatch>
