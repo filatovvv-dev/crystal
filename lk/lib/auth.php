@@ -35,17 +35,13 @@ function request_login_code(string $email): string
     if ($user) {
         $code = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
         $text = "Код для входа в личный кабинет «Кристалла»: $code\nДействует 10 минут. Если вы не запрашивали код, ничего не делайте.";
-        $channel = 'telegram';
-        $sent = telegram_enabled() && $user['telegram_chat_id'] && telegram('sendMessage', ['chat_id' => $user['telegram_chat_id'], 'text' => $text]);
-        if (!$sent) {
-            $channel = 'email';
-            $sent = send_mail($user['email'], 'Код для входа в личный кабинет', $text);
-        }
+        $channel = 'email';
+        $sent = send_mail($user['email'], 'Код для входа в личный кабинет', $text);
         if (!$sent && config('log_codes_on_failure', false)) {
             @file_put_contents(LK_DIR . '/data/codes.log', date('c') . " {$user['email']} $code\n", FILE_APPEND);
             $sent = true;
         }
-        q("UPDATE login_codes SET used = 1 WHERE user_id = ? AND channel != 'bind'", [$user['id']]);
+        q("UPDATE login_codes SET used = 1 WHERE user_id = ?", [$user['id']]);
         if ($sent) {
             q('INSERT INTO login_codes (user_id, code, channel, expires_at) VALUES (?, ?, ?, ?)', [$user['id'], code_hash($code), $channel, time() + 600]);
         }
@@ -57,7 +53,7 @@ function verify_login_code(string $email, string $code): bool
 {
     if (!rate_limit('verify:' . ($_SERVER['REMOTE_ADDR'] ?? ''), 30, 3600)) return false;
     $row = q("SELECT c.* FROM login_codes c JOIN users u ON u.id = c.user_id
-        WHERE u.email = ? AND u.is_active = 1 AND c.channel != 'bind' AND c.used = 0 AND c.expires_at > ?
+        WHERE u.email = ? AND u.is_active = 1 AND c.used = 0 AND c.expires_at > ?
         ORDER BY c.id DESC LIMIT 1", [$email, time()])->fetch();
     if (!$row) return false;
     // попытка засчитывается до проверки, чтобы параллельные запросы не обошли лимит

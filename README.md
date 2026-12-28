@@ -1,6 +1,6 @@
 # Агентство недвижимости «Кристалл» — сайт
 
-https://kristall-karelia.ru — продажа вторичной недвижимости в Петрозаводске:
+Боевой домен — кристалл-карелия.рф. Продажа вторичной недвижимости в Петрозаводске:
 квартиры, жилые дома, земельные участки, коммерческая недвижимость.
 
 Чистый HTML/CSS/JS, без сборки и внешних зависимостей.
@@ -24,9 +24,33 @@ fonts/          Montserrat и Open Sans (SIL OFL)
 robots.txt, sitemap.xml
 ```
 
+## Телефоны и мессенджеры
+
+Офисный номер открыт в HTML. Мобильные хранятся в `data-p` (XOR + base64) и собираются `js/phones.js`; в публичном JSON каталогов — в поле `phoneEnc`
+(`lk/lib/phones.php`). Это защита от простых сборщиков, не шифрование. В фидах Яндекса номера настоящие.
+
+## Чек-лист переезда на боевой домен (5B)
+
+Пока сайт на тестовом домене, `canonical`, Open Graph, JSON-LD, `sitemap.xml` и `robots.txt` указывают на `http://kristall-z6a.1gb.ru`.
+Боевой домен — `кристалл-карелия.рф` (в адресах ниже в punycode).
+
+- Тестовый домен закрыт от индексации в корневом `.htaccess` (заголовок `X-Robots-Tag` только для `kristall-z6a.1gb.ru`); при переезде менять не нужно.
+- [ ] После переезда проверить, что на боевом домене заголовка `X-Robots-Tag` у страниц нет.
+- [ ] Заменить тестовый домен на боевой:
+      `grep -rl 'kristall-z6a.1gb.ru' --include=*.html --include=sitemap.xml --include=robots.txt --include=main.js --exclude-dir=lk . | xargs sed -i 's#http://kristall-z6a.1gb.ru#https://xn----7sbbuleidhae5chhp2t.xn--p1ai#g'`
+- [ ] Проверить, что `grep -rn 'kristall-z6a' --exclude-dir=lk --exclude=README.md .` ничего не находит.
+- [ ] `privacy.html`: в тексте политики всё ещё назван `https://kristall-karelia.ru` — заменить на боевой адрес (согласовать с юристом).
+- [ ] `site_url` в `lk/config.local.php`, затем обновить фиды.
+
+## Бэклог
+
+- MAX-бот отложен до получения токена; API MAX с [1gb.ru](https://1gb.ru/) доступен ([botapi.max.ru](https://botapi.max.ru/),
+  [platform-api.max.ru](https://platform-api.max.ru/)) — при получении токена поднять PHP-бота на [1gb.ru](https://1gb.ru/)
+  (polling по cron или webhook после HTTPS).
+
 ## Личный кабинет (`/lk/`)
 
-PHP + SQLite. Вход по одноразовому коду на e-mail. Telegram с хостинга 1gb.ru недоступен, поэтому `telegram_token` можно оставить пустым.
+PHP + SQLite. Вход по одноразовому коду на e-mail.
 
 ### Установка на хостинг
 1. Загрузите сайт вместе с папкой `lk/` (включая скрытые файлы `.htaccess` и `.user.ini`).
@@ -39,7 +63,7 @@ PHP + SQLite. Вход по одноразовому коду на e-mail. Teleg
 При обновлении сайта не удаляйте на сервере `lk/config.local.php`, `lk/data/` и `lk/feeds/`: там настройки, база, фиды и фото.
 Резервная копия кабинета — это копия `lk/data/` и `lk/feeds/`.
 
-Если не приходит ни письмо, ни сообщение: временно задайте `'log_codes_on_failure' => true`, возьмите код из `lk/data/codes.log` по FTP,
+Если не приходит письмо: временно задайте `'log_codes_on_failure' => true`, возьмите код из `lk/data/codes.log` по FTP,
 затем верните `false` и удалите файл. Ошибки отправки пишутся в `lk/data/error.log`.
 
 ### Фиды и сайт

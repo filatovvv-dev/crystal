@@ -5,7 +5,7 @@ ini_set('display_errors', '0');
 const LK_DIR = __DIR__ . '/..';
 
 require __DIR__ . '/db.php';
-require __DIR__ . '/telegram.php';
+require __DIR__ . '/phones.php';
 require __DIR__ . '/mailer.php';
 require __DIR__ . '/auth.php';
 require __DIR__ . '/objects.php';

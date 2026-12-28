@@ -1,0 +1,8 @@
+# Тестовый домен закрыт от поисковиков. На боевом домене правило не срабатывает.
+# robots.txt обход не запрещает: робот должен открыть страницу, чтобы увидеть noindex.
+<IfModule mod_setenvif.c>
+<IfModule mod_headers.c>
+    SetEnvIfNoCase Host "^kristall-z6a\.1gb\.ru(:\d+)?$" TEST_DOMAIN
+    Header set X-Robots-Tag "noindex, nofollow" env=TEST_DOMAIN
+</IfModule>
+</IfModule>

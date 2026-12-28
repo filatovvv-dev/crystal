@@ -78,7 +78,7 @@
                 ($("fType").dataset.letter || "Что планирую продать") + ": " + ($("fType").value || "не указано"),
                 "Комментарий: " + ($("fMsg").value.trim() || "—"),
                 "",
-                "Даю согласие на обработку персональных данных (https://kristall-karelia.ru/privacy.html)."
+                "Даю согласие на обработку персональных данных (http://kristall-z6a.1gb.ru/privacy.html)."
             ].join("\n");
 
             result.hidden = false;
