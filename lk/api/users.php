@@ -11,7 +11,7 @@ if ($action === 'rebuild' || $action === 'new_token') {
     if (!is_admin() && $id !== (int) $user['id']) deny();
     $target = q('SELECT * FROM users WHERE id = ?', [$id])->fetch() ?: deny('Сотрудник не найден.');
     if ($action === 'new_token') {
-        $dir = LK_DIR . "/feeds/{$target['feed_token']}";
+        $dir = SITE_DIR . "/feeds/{$target['feed_token']}";
         drop_feeds($target['feed_token']);
         @unlink("$dir/index.html");
         @rmdir($dir);

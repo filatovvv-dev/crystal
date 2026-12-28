@@ -17,6 +17,11 @@ ErrorDocument 404 /404.html
     RewriteRule ^index\.html$ / [R=301,L]
     # /o-kompanii.html/ -> /o-kompanii.html (личный кабинет не затрагивается)
     RewriteRule ^((?!lk/).+\.html)/+$ /$1 [R=301,L]
+    # старые адреса фидов и фото -> /feeds/ (пока файл ещё лежит на старом месте, отдаётся он)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^lk/feeds/(.+)$ /feeds/$1 [R=301,L]
+    # без листинга в feeds/
+    RewriteRule ^feeds(/[^.]*)?$ - [R=404,L]
     # у папок нет своих страниц: вместо списка файлов — 404
     RewriteRule ^(uslugi|katalog|css|js|fonts|images|data)/?$ - [R=404,L]
 </IfModule>

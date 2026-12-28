@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 ini_set('display_errors', '0');
 const LK_DIR = __DIR__ . '/..';
+/** Корень сайта: фиды и фото лежат в SITE_DIR/feeds, пути в базе вида feeds/photos/... */
+const SITE_DIR = LK_DIR . '/..';
 
 require __DIR__ . '/db.php';
 require __DIR__ . '/phones.php';
@@ -87,3 +89,5 @@ function deny(string $message = 'Недостаточно прав.'): never
     header('Content-Type: text/plain; charset=utf-8');
     exit($message);
 }
+
+upgrade_feeds();

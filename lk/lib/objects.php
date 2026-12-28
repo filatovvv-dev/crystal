@@ -160,11 +160,11 @@ function add_photos(int $objectId, array $files): array
         imagepalettetotruecolor($image);
         // случайное имя: фото черновиков нельзя угадать по номеру объекта
         $path = 'feeds/photos/' . $objectId . '/' . bin2hex(random_bytes(8)) . '.webp';
-        is_dir(dirname(LK_DIR . "/$path")) || mkdir(dirname(LK_DIR . "/$path"), 0755, true);
-        @touch(LK_DIR . '/feeds/photos/index.html');
-        @touch(dirname(LK_DIR . "/$path") . '/index.html');
-        if (!imagewebp($image, LK_DIR . "/$path", 78)) {
-            $errors[] = "$name: не удалось сохранить (проверьте права на lk/feeds).";
+        is_dir(dirname(SITE_DIR . "/$path")) || mkdir(dirname(SITE_DIR . "/$path"), 0755, true);
+        @touch(SITE_DIR . '/feeds/photos/index.html');
+        @touch(dirname(SITE_DIR . "/$path") . '/index.html');
+        if (!imagewebp($image, SITE_DIR . "/$path", 78)) {
+            $errors[] = "$name: не удалось сохранить (проверьте права на feeds).";
             continue;
         }
         $order = (int) q('SELECT COALESCE(MAX(sort_order), 0) + 1 FROM object_photos WHERE object_id = ?', [$objectId])->fetchColumn();
@@ -178,7 +178,7 @@ function update_photos(int $objectId, array $delete, int $main): void
 {
     foreach (photos_of($objectId) as $photo) {
         if (in_array((string) $photo['id'], $delete, true)) {
-            @unlink(LK_DIR . '/' . $photo['path']);
+            @unlink(SITE_DIR . '/' . $photo['path']);
             q('DELETE FROM object_photos WHERE id = ?', [$photo['id']]);
         } elseif ((int) $photo['id'] === $main) {
             q('UPDATE object_photos SET sort_order = 0 WHERE id = ?', [$photo['id']]);

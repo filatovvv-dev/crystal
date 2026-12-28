@@ -3,7 +3,8 @@ $checks = [];
 foreach (['pdo_sqlite', 'curl', 'gd', 'openssl'] as $ext) $checks["Расширение PHP $ext"] = extension_loaded($ext);
 $checks['GD умеет WebP'] = function_exists('imagewebp');
 $checks['Запись в lk/data'] = is_writable(LK_DIR . '/data');
-$checks['Запись в lk/feeds'] = is_writable(LK_DIR . '/feeds');
+foreach (['feeds', 'feeds/public', 'feeds/photos'] as $dir) $checks["Запись в $dir"] = is_writable(SITE_DIR . "/$dir") || (!is_dir(SITE_DIR . "/$dir") && is_writable(SITE_DIR . '/feeds'));
+$checks['Фиды перенесены из lk/feeds в feeds'] = setting('public_format') === '3';
 $checks['site_url совпадает с адресом, по которому открыт кабинет'] = strcasecmp((string) parse_url(site_url(), PHP_URL_HOST), explode(':', (string) ($_SERVER['HTTP_HOST'] ?? ''))[0]) === 0;
 $checks['Соединение защищено (HTTPS)'] = is_https();
 

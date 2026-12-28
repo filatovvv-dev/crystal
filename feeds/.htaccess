@@ -1,0 +1,5 @@
+# Фиды площадок, JSON каталогов и фото объектов открыты всем, в том числе роботам.
+# Отменяет noindex, который корневой .htaccess ставит тестовому домену.
+<IfModule mod_headers.c>
+    Header unset X-Robots-Tag
+</IfModule>
