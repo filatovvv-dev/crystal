@@ -6,3 +6,27 @@
     Header set X-Robots-Tag "noindex, nofollow" env=TEST_DOMAIN
 </IfModule>
 </IfModule>
+
+ErrorDocument 404 /404.html
+
+# Один адрес на страницу. HTTPS и www не трогаем: у тестового домена нет сертификата.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # /index.html -> /
+    RewriteCond %{THE_REQUEST} "\s/+index\.html[?\s]"
+    RewriteRule ^index\.html$ / [R=301,L]
+    # /o-kompanii.html/ -> /o-kompanii.html (личный кабинет не затрагивается)
+    RewriteRule ^((?!lk/).+\.html)/+$ /$1 [R=301,L]
+    # у папок нет своих страниц: вместо списка файлов — 404
+    RewriteRule ^(uslugi|katalog|css|js|fonts|images|data)/?$ - [R=404,L]
+</IfModule>
+
+# Служебные тексты репозитория с сайта не отдаются
+<FilesMatch "\.md$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>

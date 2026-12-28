@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /lk/
-Allow: /lk/feeds/
+# JSON и фото объектов нужны роботу, чтобы увидеть каталоги
+Allow: /lk/feeds/public/
+Allow: /lk/feeds/photos/
+Disallow: /xml/
 
 Sitemap: http://kristall-z6a.1gb.ru/sitemap.xml
