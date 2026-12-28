@@ -23,7 +23,8 @@
         if (!agent) return null;
         const box = el("p", "item-card__agent", agent.name ? agent.name + ": " : "Агент: ");
         const link = el("a", "", agent.phone);
-        link.href = "tel:" + agent.phone.replace(/[^\d+]/g, "");
+        if (agent.phoneEnc) window.kristallPhones.link(link, agent.phoneEnc);
+        else link.href = "tel:" + agent.phone.replace(/[^\d+]/g, "");
         box.append(link);
         return box;
     }
@@ -123,6 +124,8 @@
         })
         .then(data => {
             items = data.items.filter(o => o.status === "active");
+            const show = window.kristallPhones.text;
+            items.forEach(o => { o.title = show(o.title); o.address = show(o.address); o.description = show(o.description); o.params = o.params.map(show); });
             if (!items.length) {
                 return status(data.generatedAt ? "Сейчас объектов в этом разделе нет. Позвоните нам — поможем с поиском." : "Каталог обновляется. Актуальные предложения уточняйте по телефону +7 8142 555-000.");
             }

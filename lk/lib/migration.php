@@ -32,7 +32,7 @@ function run_migration(): string
             $skipped++;
             continue;
         }
-        $agent = $byPhone[substr(preg_replace('~\D~', '', $item['agent']['phone'] ?? ''), -10)] ?? null;
+        $agent = $byPhone[substr(preg_replace('~\D~', '', $item['agent']['phone'] ?: phone_show($item['agent']['phoneEnc'] ?? '')), -10)] ?? null;
         if (!$agent) {
             $problems[] = "объект $id: не найден сотрудник с телефоном из объявления.";
             continue;

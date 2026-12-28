@@ -8,7 +8,7 @@
         <button class="btn" name="action" value="request">Получить код</button>
     </form>
     <?php else: ?>
-    <p>Если адрес есть в списке сотрудников, код отправлен в Telegram или на почту. Он действует 10 минут.</p>
+    <p>Если адрес есть в списке сотрудников, код отправлен на почту. Он действует 10 минут.</p>
     <form method="post" action="<?= $base ?>api/auth.php">
         <input type="hidden" name="email" value="<?= e($email) ?>">
         <label>Код из сообщения <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required autofocus></label>
