@@ -3,4 +3,4 @@ Allow: /
 Disallow: /lk/
 Allow: /lk/feeds/
 
-Sitemap: https://kristall-karelia.ru/sitemap.xml
+Sitemap: http://kristall-z6a.1gb.ru/sitemap.xml

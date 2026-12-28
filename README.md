@@ -1,6 +1,6 @@
 # Агентство недвижимости «Кристалл» — сайт
 
-https://kristall-karelia.ru — продажа вторичной недвижимости в Петрозаводске:
+Боевой домен — кристалл-карелия.рф. Продажа вторичной недвижимости в Петрозаводске:
 квартиры, жилые дома, земельные участки, коммерческая недвижимость.
 
 Чистый HTML/CSS/JS, без сборки и внешних зависимостей.
@@ -31,8 +31,13 @@ robots.txt, sitemap.xml
 
 ## Чек-лист переезда на боевой домен (5B)
 
-- [ ] Open Graph: заменить `http://kristall-z6a.1gb.ru` на `https://kristall-karelia.ru` на всех публичных страницах:
-      `grep -rl 'kristall-z6a.1gb.ru' --include=*.html . | xargs sed -i 's#http://kristall-z6a.1gb.ru#https://kristall-karelia.ru#g'`
+Пока сайт на тестовом домене, `canonical`, Open Graph, JSON-LD, `sitemap.xml` и `robots.txt` указывают на `http://kristall-z6a.1gb.ru`.
+Боевой домен — `кристалл-карелия.рф` (в адресах ниже в punycode).
+
+- [ ] Заменить тестовый домен на боевой:
+      `grep -rl 'kristall-z6a.1gb.ru' --include=*.html --include=sitemap.xml --include=robots.txt --include=main.js --exclude-dir=lk . | xargs sed -i 's#http://kristall-z6a.1gb.ru#https://xn----7sbbuleidhae5chhp2t.xn--p1ai#g'`
+- [ ] Проверить, что `grep -rn 'kristall-z6a' --exclude-dir=lk --exclude=README.md .` ничего не находит.
+- [ ] `privacy.html`: в тексте политики всё ещё назван `https://kristall-karelia.ru` — заменить на боевой адрес (согласовать с юристом).
 - [ ] `site_url` в `lk/config.local.php`, затем обновить фиды.
 
 ## Бэклог
