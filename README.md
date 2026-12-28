@@ -34,6 +34,8 @@ robots.txt, sitemap.xml
 Пока сайт на тестовом домене, `canonical`, Open Graph, JSON-LD, `sitemap.xml` и `robots.txt` указывают на `http://kristall-z6a.1gb.ru`.
 Боевой домен — `кристалл-карелия.рф` (в адресах ниже в punycode).
 
+- Тестовый домен закрыт от индексации в корневом `.htaccess` (заголовок `X-Robots-Tag` только для `kristall-z6a.1gb.ru`); при переезде менять не нужно.
+- [ ] После переезда проверить, что на боевом домене заголовка `X-Robots-Tag` у страниц нет.
 - [ ] Заменить тестовый домен на боевой:
       `grep -rl 'kristall-z6a.1gb.ru' --include=*.html --include=sitemap.xml --include=robots.txt --include=main.js --exclude-dir=lk . | xargs sed -i 's#http://kristall-z6a.1gb.ru#https://xn----7sbbuleidhae5chhp2t.xn--p1ai#g'`
 - [ ] Проверить, что `grep -rn 'kristall-z6a' --exclude-dir=lk --exclude=README.md .` ничего не находит.
