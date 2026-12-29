@@ -26,7 +26,7 @@ ErrorDocument 404 /404.html
     # без листинга в feeds/
     RewriteRule ^feeds(/[^.]*)?$ - [R=404,L]
     # у папок нет своих страниц: вместо списка файлов — 404
-    RewriteRule ^(uslugi|katalog|css|js|fonts|images|data)/?$ - [R=404,L]
+    RewriteRule ^(uslugi|katalog|css|js|fonts|images)/?$ - [R=404,L]
 </IfModule>
 
 # Служебные тексты репозитория с сайта не отдаются

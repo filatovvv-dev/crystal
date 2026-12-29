@@ -120,19 +120,10 @@
     const load = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const source = grid.dataset.source + ".json";
 
-    // Источник — личный кабинет (feeds/public/). Пока перенос объектов не выполнен (нет отметки exclusive),
-    // добавляются прежние объекты из data/; совпадающие номера не повторяются.
+    // Источник — личный кабинет (feeds/public/)
     load(root + "feeds/public/" + source)
         // пока кабинет не перенёс фиды на новое место, читаем старое
-        .catch(() => load(root + "lk/feeds/public/" + source)).catch(() => null)
-        .then(own => {
-            if (own && own.exclusive) return own;
-            return load(root + "data/" + source).then(data => {
-                if (!own) return data;
-                const ids = new Set(own.items.map(o => o.id));
-                return { generatedAt: data.generatedAt || own.generatedAt, items: [...own.items, ...data.items.filter(o => !ids.has(o.id))] };
-            });
-        })
+        .catch(() => load(root + "lk/feeds/public/" + source))
         .then(data => {
             items = data.items.filter(o => o.status === "active");
             const show = window.kristallPhones.text;

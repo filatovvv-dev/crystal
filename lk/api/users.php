@@ -29,11 +29,6 @@ if ($action === 'test_mail') {
         : 'Письмо не отправилось. Подробности — в файле lk/data/error.log.');
     redirect('../index.php?page=check');
 }
-if ($action === 'migrate') {
-    require __DIR__ . '/../lib/migration.php';
-    flash(run_migration());
-    redirect('../index.php?page=check');
-}
 if ($action !== 'save') deny('Неизвестное действие.');
 
 $name = post('name', 100);
