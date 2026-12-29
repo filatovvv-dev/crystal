@@ -37,9 +37,11 @@
 
     function image(src, alt) {
         const img = el("img");
-        img.src = src;
         img.alt = alt;
+        img.width = 400;
+        img.height = 200;
         img.loading = "lazy";
+        img.src = src;
         return img;
     }
 
@@ -47,10 +49,16 @@
     let current = null;
     const modal = $("objectModal");
 
-    function card(o) {
+    function card(o, i) {
         const article = el("article", "item-card");
         const media = el("div", "item-card__media");
-        media.append(image(photos(o)[0], o.photos.length ? o.title : ""));
+        const img = image(photos(o)[0], o.photos.length ? o.title : "");
+        // Первый ряд виден сразу: без отложенной загрузки, первое фото — в приоритете
+        if (i < (window.innerWidth > 1024 ? 3 : window.innerWidth > 600 ? 2 : 1)) {
+            img.loading = "eager";
+            if (i === 0) img.fetchPriority = "high";
+        }
+        media.append(img);
         const body = el("div", "item-card__body");
         body.append(el("p", "item-card__price", price(o)), el("h3", "", o.title), el("p", "item-card__addr", o.address), params(o.params.slice(0, 3)));
         const agent = agentBlock(o.agent);
@@ -104,6 +112,7 @@
     ["district", "maxPrice", "sortBy"].forEach(id => $(id).addEventListener("change", render));
 
     function status(message) {
+        grid.classList.add("is-done");
         $("catalogStatus").textContent = message;
         $("catalogStatus").hidden = false;
     }

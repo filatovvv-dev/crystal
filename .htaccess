@@ -2,16 +2,19 @@
 # robots.txt обход не запрещает: робот должен открыть страницу, чтобы увидеть noindex.
 <IfModule mod_setenvif.c>
 <IfModule mod_headers.c>
-    SetEnvIfNoCase Host "^kristall-z6a\.1gb\.ru(:\d+)?$" TEST_DOMAIN
+    SetEnvIfNoCase Host "^(www\.)?kristall-z6a\.1gb\.ru(:\d+)?$" TEST_DOMAIN
     Header set X-Robots-Tag "noindex, nofollow" env=TEST_DOMAIN
 </IfModule>
 </IfModule>
 
 ErrorDocument 404 /404.html
 
-# Один адрес на страницу. HTTPS и www не трогаем: у тестового домена нет сертификата.
+# Один адрес на страницу. HTTPS не трогаем: у тестового домена нет сертификата.
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # www -> без www (только тестовый домен; правило боевого домена добавляется при переезде)
+    RewriteCond %{HTTP_HOST} ^www\.kristall-z6a\.1gb\.ru(:\d+)?$ [NC]
+    RewriteRule ^ http://kristall-z6a.1gb.ru%{REQUEST_URI} [R=301,L]
     # /index.html -> /
     RewriteCond %{THE_REQUEST} "\s/+index\.html[?\s]"
     RewriteRule ^index\.html$ / [R=301,L]
@@ -35,3 +38,43 @@ ErrorDocument 404 /404.html
         Deny from all
     </IfModule>
 </FilesMatch>
+
+# Сжатие текстовых ответов
+<IfModule mod_deflate.c>
+<IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml
+    AddOutputFilterByType DEFLATE application/javascript text/javascript application/json application/ld+json image/svg+xml
+</IfModule>
+</IfModule>
+
+# Кэш браузера. CSS и JS подключаются с ?v=N — при изменении файла номер нужно увеличить.
+# Страницы и фиды проверяются при каждом обращении; ответы PHP (личный кабинет) не меняются.
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|webp|jpe?g|png|svg)$">
+        Header set Cache-Control "max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "\.woff2$">
+        Header set Cache-Control "max-age=31536000"
+    </FilesMatch>
+    <FilesMatch "\.(html|json|xml|txt)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+<IfModule !mod_headers.c>
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 30 days"
+    ExpiresByType application/javascript "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType application/json "access plus 0 seconds"
+    ExpiresByType text/xml "access plus 0 seconds"
+</IfModule>
+</IfModule>
+
+AddType image/webp .webp
+AddType font/woff2 .woff2

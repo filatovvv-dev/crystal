@@ -20,8 +20,11 @@
     <link rel="canonical" href="http://kristall-z6a.1gb.ru/katalog/doma.html">
     <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
     <script>(function(){var t;try{t=localStorage.getItem('kristall_theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
-    <link rel="stylesheet" href="../css/fonts.css">
-    <link rel="stylesheet" href="../css/style.css?v=9">
+    <link rel="preload" href="../fonts/open-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/montserrat-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/fonts.css?v=1">
+    <link rel="stylesheet" href="../css/style.css?v=10">
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "http://kristall-z6a.1gb.ru/"}, {"@type": "ListItem", "position": 2, "name": "Дома и коттеджи", "item": "http://kristall-z6a.1gb.ru/katalog/doma.html"}]}
     </script>
@@ -31,7 +34,7 @@
 <header class="header">
     <div class="container header__inner">
         <a href="../" class="logo">
-            <img src="../images/crystal2026.svg" width="138" height="60" alt="Агентство недвижимости «Кристалл»">
+            <img fetchpriority="high" src="../images/crystal2026.svg" width="138" height="60" alt="Агентство недвижимости «Кристалл»">
         </a>
         <nav class="nav" id="nav" aria-label="Основное меню">
             <a href="../o-kompanii.html">О компании</a>
@@ -208,10 +211,10 @@
         <a href="../privacy.html">Политика обработки персональных данных</a>
     </div>
 </footer>
-<script src="../js/main.js"></script>
-<script src="../js/cookie-consent.js?v=1"></script>
-<script src="../js/theme.js?v=1"></script>
-<script src="../js/phones.js?v=1"></script>
-<script src="../js/catalog.js?v=4"></script>
+<script defer src="../js/main.js?v=1"></script>
+<script defer src="../js/cookie-consent.js?v=1"></script>
+<script defer src="../js/theme.js?v=1"></script>
+<script defer src="../js/phones.js?v=1"></script>
+<script defer src="../js/catalog.js?v=5"></script>
 </body>
 </html>

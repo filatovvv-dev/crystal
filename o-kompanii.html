@@ -20,8 +20,11 @@
     <link rel="canonical" href="http://kristall-z6a.1gb.ru/o-kompanii.html">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
     <script>(function(){var t;try{t=localStorage.getItem('kristall_theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
-    <link rel="stylesheet" href="css/fonts.css">
-    <link rel="stylesheet" href="css/style.css?v=9">
+    <link rel="preload" href="fonts/open-sans-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/montserrat-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css?v=1">
+    <link rel="stylesheet" href="css/style.css?v=10">
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "RealEstateAgent", "@id": "http://kristall-z6a.1gb.ru/#organization", "name": "ООО «Агентство недвижимости «Кристалл»", "legalName": "ООО «Агентство недвижимости «Кристалл»", "url": "http://kristall-z6a.1gb.ru/", "foundingDate": "2003-08-31", "telephone": "+78142555000", "email": "mail@kristall-karelia.ru", "image": "http://kristall-z6a.1gb.ru/images/og/og-image.jpg", "openingHours": "Mo-Fr 09:00-19:00", "areaServed": [{"@type": "City", "name": "Петрозаводск"}, {"@type": "AdministrativeArea", "name": "Республика Карелия"}, {"@type": "AdministrativeArea", "name": "Подпорожский район Ленинградской области"}, {"@type": "AdministrativeArea", "name": "Лодейнопольский район Ленинградской области"}], "address": {"@type": "PostalAddress", "postalCode": "185035", "addressRegion": "Республика Карелия", "addressLocality": "Петрозаводск", "streetAddress": "ул. Ф. Энгельса, д. 10, каб. 309", "addressCountry": "RU"}, "alternateName": "Агентство недвижимости «Кристалл»", "logo": "http://kristall-z6a.1gb.ru/images/og/og-image.jpg"}
     </script>
@@ -34,7 +37,7 @@
 <header class="header">
     <div class="container header__inner">
         <a href="./" class="logo">
-            <img src="images/crystal2026.svg" width="138" height="60" alt="Агентство недвижимости «Кристалл»">
+            <img fetchpriority="high" src="images/crystal2026.svg" width="138" height="60" alt="Агентство недвижимости «Кристалл»">
         </a>
         <nav class="nav" id="nav" aria-label="Основное меню">
             <a href="o-kompanii.html">О компании</a>
@@ -114,9 +117,9 @@
             <p class="section-lead">Петрозаводск, ул.&nbsp;Ф.&nbsp;Энгельса, д.&nbsp;10, каб.&nbsp;309. <a href="./#contacts">Контакты и карты</a></p>
             <div class="gallery">
                 <figure><img src="images/house.webp" alt="Здание бизнес-центра на улице Энгельса, 10, перед ним парковка" width="960" height="720" loading="lazy"><figcaption>Здание, в котором находится офис</figcaption></figure>
-                <figure><img src="images/entrance.webp" alt="Стеклянные двери с табличкой «Вход № 1, ул. Энгельса, 10»" width="720" height="960" loading="lazy"><figcaption>Вход № 1 в здание</figcaption></figure>
-                <figure><img src="images/door.webp" alt="Дверь кабинета 309 с табличкой «Агентство недвижимости „Кристалл“»" width="1280" height="961" loading="lazy"><figcaption>Вход в офис агентства, кабинет 309</figcaption></figure>
-                <figure><img src="images/interior.webp" alt="Помещение офиса: рабочие столы, диван и стол для переговоров" width="1280" height="960" loading="lazy"><figcaption>Офис агентства</figcaption></figure>
+                <figure><img src="images/entrance.webp?v=2" alt="Стеклянные двери с табличкой «Вход № 1, ул. Энгельса, 10»" width="720" height="960" loading="lazy"><figcaption>Вход № 1 в здание</figcaption></figure>
+                <figure><img src="images/door.webp?v=2" alt="Дверь кабинета 309 с табличкой «Агентство недвижимости „Кристалл“»" width="960" height="721" loading="lazy"><figcaption>Вход в офис агентства, кабинет 309</figcaption></figure>
+                <figure><img src="images/interior.webp?v=2" alt="Помещение офиса: рабочие столы, диван и стол для переговоров" width="960" height="720" loading="lazy"><figcaption>Офис агентства</figcaption></figure>
             </div>
         </div>
     </section>
@@ -243,9 +246,9 @@
         <a href="privacy.html">Политика обработки персональных данных</a>
     </div>
 </footer>
-<script src="js/main.js"></script>
-<script src="js/cookie-consent.js?v=1"></script>
-<script src="js/theme.js?v=1"></script>
-<script src="js/phones.js?v=1"></script>
+<script defer src="js/main.js?v=1"></script>
+<script defer src="js/cookie-consent.js?v=1"></script>
+<script defer src="js/theme.js?v=1"></script>
+<script defer src="js/phones.js?v=1"></script>
 </body>
 </html>
