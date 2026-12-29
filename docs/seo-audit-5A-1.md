@@ -73,6 +73,7 @@ JSON: `kvartiry`, `doma`, `uchastki`, `kommercheskaya`, `komnaty`, `arenda-kvart
 ## Чек-лист 5B
 - [ ] Заменить домен (команда в README): страницы, `robots.txt`, `sitemap.xml`, JSON-LD.
 - [ ] Обновить `site_url`, затем фиды: из него строятся адреса фидов и фото. Передать площадкам новые ссылки.
+- [ ] 301: `www.кристалл-карелия.рф` → без www; `kristall-karelia.ru` → новый домен; http → https; затем HSTS.
 - [ ] Снять `noindex` тестового домена: на боевом он не срабатывает; если тестовый адрес больше не нужен, удалить блок в `.htaccess`.
 
 ## Проверенные адреса
@@ -98,6 +99,17 @@ curl -I https://kristall-z6a.1gb.ru/
 curl -I http://kristall-z6a.1gb.ru/index.html
 curl -I http://kristall-z6a.1gb.ru/net-takoj
 ```
+
+### Результат `curl -I` (прислал заказчик после мержа PR #21)
+| Адрес | Ответ |
+|---|---|
+| без www | 200, `noindex` — верно |
+| www | 200 **без** `X-Robots-Tag` — ошибка, исправлена в 5A-2 |
+| https | 302 на http, cookie `gbdmnredir` — поведение хостинга |
+| `/index.html` | 301 на `/` |
+| `/net-takoj` | 404, `noindex` |
+
+Корневой `.htaccess` на 1gb.ru применяется.
 
 ## Дальше
 **5A-2**
