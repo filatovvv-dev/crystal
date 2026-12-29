@@ -1,12 +1,13 @@
-/* Калькулятор Домклик: загружается только с согласия и при ширине от 768 px.
+/* Калькулятор Домклик: загружается только с согласия и только на компьютере
+   (мышь или тачпад и ширина от 1024 px). На телефонах и планшетах — ссылки на банки.
    Пока условия не выполнены, к серверам Домклик запросов нет. */
 (function () {
     "use strict";
     var BASE = "https://ipoteka.domclick.ru/calc-reg/";
-    var wide = window.matchMedia("(min-width: 768px)");
+    var desktop = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)");
     var wrap = document.getElementById("calculatorWrap");
     var consentNote = document.getElementById("calculatorConsent");
-    var phoneNote = document.getElementById("calculatorPhone");
+    var mobileNote = document.getElementById("calculatorPhone");
     var saveError = document.getElementById("calculatorSaveError");
     var loaded = false;
 
@@ -30,11 +31,11 @@
         return window.kristallConsent.get() === "accepted";
     }
     function update() {
-        var show = wide.matches && accepted();
+        var show = desktop.matches && accepted();
         if (show && !loaded) load();
         wrap.hidden = !show;
-        consentNote.hidden = !wide.matches || accepted();
-        phoneNote.hidden = wide.matches;
+        consentNote.hidden = !desktop.matches || accepted();
+        mobileNote.hidden = desktop.matches;
     }
 
     document.getElementById("calculatorAccept").addEventListener("click", function () {
@@ -43,7 +44,7 @@
     document.addEventListener("kristall:consent", function (e) {
         if (!e.detail.saved) { saveError.hidden = false; return; }
         /* По заданию: согласие на этой странице — перезагрузка; отзыв — тоже, чтобы выгрузить чужой скрипт. */
-        if (e.detail.value === "accepted" ? wide.matches && !loaded : loaded) location.reload();
+        if (e.detail.value === "accepted" ? desktop.matches && !loaded : loaded) location.reload();
         else update();
     });
     function sync() {
@@ -52,7 +53,7 @@
     }
     window.addEventListener("storage", sync);
     window.addEventListener("pageshow", function (e) { if (e.persisted) sync(); });
-    if (wide.addEventListener) wide.addEventListener("change", update);
-    else wide.addListener(update);
+    if (desktop.addEventListener) desktop.addEventListener("change", update);
+    else desktop.addListener(update);
     update();
 })();

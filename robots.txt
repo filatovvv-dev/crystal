@@ -1,5 +1,4 @@
 User-agent: *
 Disallow: /lk/
-Disallow: /xml/
 
 Sitemap: http://kristall-z6a.1gb.ru/sitemap.xml

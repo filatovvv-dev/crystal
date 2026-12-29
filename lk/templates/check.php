@@ -31,10 +31,7 @@ if ($db && $lk && !str_starts_with($db, $lk . DIRECTORY_SEPARATOR)) {
 </ul>
 <h2>Объекты сайта</h2>
 <section class="card">
-    <p>Объектов в кабинете: <b><?= (int) q('SELECT COUNT(*) FROM objects')->fetchColumn() ?></b>, из них перенесено из фидов: <b><?= (int) q('SELECT COUNT(*) FROM objects WHERE external_id IS NOT NULL')->fetchColumn() ?></b>.
-    <?= setting('migrated') === '1' ? 'Перенос выполнен: каталоги сайта читают только данные кабинета.' : 'Перенос не завершён: каталоги сайта пока показывают и прежние объекты.' ?></p>
-    <form method="post" action="api/users.php"><?= csrf_field() ?><button class="btn" name="action" value="migrate">Перенести объекты сайта в кабинет</button></form>
-    <p><small>Повторный запуск не создаёт дублей и не меняет уже перенесённые объекты.</small></p>
+    <p>Объектов в кабинете: <b><?= (int) q('SELECT COUNT(*) FROM objects')->fetchColumn() ?></b>. Каталоги сайта читают только данные кабинета.</p>
 </section>
 <?php $flags = cookie_options(0); $savePath = (string) session_save_path(); $dir = preg_replace('~^.*;~', '', $savePath) ?: sys_get_temp_dir(); ?>
 <h2>Адрес и вход</h2>

@@ -185,10 +185,8 @@ function rebuild_public_catalogs(): void
             'photos' => array_map(fn($p) => $p['path'], photos_of((int) $o['id'])),
         ];
     }
-    // после переноса объектов кабинет — единственный источник: каталоги больше не читают data/
-    $exclusive = setting('migrated') === '1';
     foreach ($lists as $name => $items) {
-        write_atomic(SITE_DIR . "/feeds/public/$name.json", json_encode(['generatedAt' => date('c'), 'exclusive' => $exclusive, 'items' => $items],
+        write_atomic(SITE_DIR . "/feeds/public/$name.json", json_encode(['generatedAt' => date('c'), 'items' => $items],
             JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE));
     }
 }
