@@ -313,6 +313,8 @@ body:has(.modal[open]) { overflow: hidden; }
 
 /* ---------- Ипотека: калькулятор и ссылки банков ---------- */
 .calculator-wrap { color-scheme: light; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+/* на телефонах и планшетах рамка уже: больше места самому калькулятору */
+@media (max-width: 1366px) and (pointer: coarse), (max-width: 1024px) { .calculator-wrap { padding: 8px; } }
 .calculator-wrap iframe { display: block; width: 100%; max-width: 100%; border: 0; }
 .calculator-note { max-width: 640px; margin: 0 auto; text-align: center; }
 .calculator-note .btn { margin-top: 1rem; white-space: normal; }

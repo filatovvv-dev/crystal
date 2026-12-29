@@ -15,7 +15,8 @@
         frame.id = "calculator-iframe";
         frame.title = "Ипотечный калькулятор Домклик";
         frame.setAttribute("frameborder", "no");
-        frame.setAttribute("scrolling", "no");
+        // На сенсорных экранах прокрутку не запрещаем: если Домклик не подгонит высоту, низ не пропадёт
+        if (!window.matchMedia("(pointer: coarse)").matches) frame.setAttribute("scrolling", "no");
         frame.width = "100%";
         frame.height = "600";
         frame.loading = "lazy";
