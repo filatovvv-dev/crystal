@@ -42,7 +42,7 @@ $select = function (string $name, string $label, array $options, mixed $current)
         <label>Описание <textarea name="description" rows="8" maxlength="6000"><?= e($o['description']) ?></textarea></label>
         <?php $photos = $o['id'] ? photos_of((int) $o['id']) : []; if ($photos): ?>
         <div class="photos"><?php foreach ($photos as $i => $p): ?>
-            <figure><img src="<?= $base . e($p['path']) ?>" alt="Фото <?= $i + 1 ?>" loading="lazy">
+            <figure><img src="<?= $base . '../' . e($p['path']) ?>" alt="Фото <?= $i + 1 ?>" loading="lazy">
                 <label class="check"><input type="radio" name="main_photo" value="<?= $p['id'] ?>"<?= $i === 0 ? ' checked' : '' ?>> главное</label>
                 <label class="check"><input type="checkbox" name="delete_photos[]" value="<?= $p['id'] ?>"> удалить</label></figure>
         <?php endforeach ?></div>

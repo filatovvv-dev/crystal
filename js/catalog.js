@@ -111,9 +111,11 @@
     const load = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
     const source = grid.dataset.source + ".json";
 
-    // Источник — личный кабинет (lk/). Пока перенос объектов не выполнен (нет отметки exclusive),
+    // Источник — личный кабинет (feeds/public/). Пока перенос объектов не выполнен (нет отметки exclusive),
     // добавляются прежние объекты из data/; совпадающие номера не повторяются.
-    load(root + "lk/feeds/public/" + source).catch(() => null)
+    load(root + "feeds/public/" + source)
+        // пока кабинет не перенёс фиды на новое место, читаем старое
+        .catch(() => load(root + "lk/feeds/public/" + source)).catch(() => null)
         .then(own => {
             if (own && own.exclusive) return own;
             return load(root + "data/" + source).then(data => {

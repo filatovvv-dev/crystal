@@ -48,13 +48,13 @@ function run_migration(): string
                     continue;
                 }
                 $path = 'feeds/photos/' . $objectId . '/' . bin2hex(random_bytes(8)) . '.webp';
-                is_dir(dirname(LK_DIR . "/$path")) || mkdir(dirname(LK_DIR . "/$path"), 0755, true);
-                if (!copy("$root/$photo", LK_DIR . "/$path")) throw new RuntimeException("не скопировано фото $photo");
-                $created[] = LK_DIR . "/$path";
-                @touch(dirname(LK_DIR . "/$path") . '/index.html');
+                is_dir(dirname(SITE_DIR . "/$path")) || mkdir(dirname(SITE_DIR . "/$path"), 0755, true);
+                if (!copy("$root/$photo", SITE_DIR . "/$path")) throw new RuntimeException("не скопировано фото $photo");
+                $created[] = SITE_DIR . "/$path";
+                @touch(dirname(SITE_DIR . "/$path") . '/index.html');
                 q('INSERT INTO object_photos (object_id, path, sort_order) VALUES (?, ?, ?)', [$objectId, $path, ++$order]);
             }
-            @touch(LK_DIR . '/feeds/photos/index.html');
+            @touch(SITE_DIR . '/feeds/photos/index.html');
             db()->exec('COMMIT');
             $added++;
         } catch (Throwable $error) {

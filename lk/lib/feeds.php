@@ -14,18 +14,18 @@ function feed_name(array $user, string $platform = 'yandex'): string
 
 function feed_path(array $user, string $platform = 'yandex'): string
 {
-    return LK_DIR . "/feeds/{$user['feed_token']}/" . feed_name($user, $platform);
+    return SITE_DIR . "/feeds/{$user['feed_token']}/" . feed_name($user, $platform);
 }
 
 function feed_url(array $user, string $platform = 'yandex'): string
 {
-    return site_url() . "/lk/feeds/{$user['feed_token']}/" . feed_name($user, $platform);
+    return site_url() . "/feeds/{$user['feed_token']}/" . feed_name($user, $platform);
 }
 
 /** Удаляет фиды Яндекса со старыми именами (после смены кода, ссылки или отключения) */
 function drop_feeds(string $token, string $keep = ''): void
 {
-    $dir = LK_DIR . "/feeds/$token";
+    $dir = SITE_DIR . "/feeds/$token";
     foreach (array_merge(glob("$dir/yandex_*.xml") ?: [], ["$dir/yandex.xml"]) as $file) {
         if (basename($file) !== $keep && is_file($file)) @unlink($file);
     }
@@ -114,7 +114,7 @@ function yandex_offer(array $o, array $agent): string
         }
     }
     $x .= xml_node('description', $o['description']);
-    foreach (photos_of((int) $o['id']) as $photo) $x .= xml_node('image', site_url() . '/lk/' . $photo['path']);
+    foreach (photos_of((int) $o['id']) as $photo) $x .= xml_node('image', site_url() . '/' . $photo['path']);
 
     return '<offer internal-id="' . e(public_id($o)) . "\">\n$x</offer>\n";
 }
@@ -144,7 +144,7 @@ function rebuild_user_feed(int $userId): void
     drop_feeds($agent['feed_token'], basename($file));
 }
 
-/** Объекты кабинета для публичных каталогов: lk/feeds/public/<каталог>.json */
+/** Объекты кабинета для публичных каталогов: feeds/public/<каталог>.json */
 function rebuild_public_catalogs(): void
 {
     $lists = array_fill_keys(['kvartiry', 'doma', 'uchastki', 'kommercheskaya', 'komnaty', 'arenda-kvartiry', 'arenda-kommercheskaya', 'garazhi'], []);
@@ -182,13 +182,13 @@ function rebuild_public_catalogs(): void
             'description' => hide_phones_in_text((string) $o['description']),
             'agent' => hide_contact(public_contact($o, $agents[$o['agent_id']])),
             'date' => substr($o['created_at'], 0, 10),
-            'photos' => array_map(fn($p) => 'lk/' . $p['path'], photos_of((int) $o['id'])),
+            'photos' => array_map(fn($p) => $p['path'], photos_of((int) $o['id'])),
         ];
     }
     // после переноса объектов кабинет — единственный источник: каталоги больше не читают data/
     $exclusive = setting('migrated') === '1';
     foreach ($lists as $name => $items) {
-        write_atomic(LK_DIR . "/feeds/public/$name.json", json_encode(['generatedAt' => date('c'), 'exclusive' => $exclusive, 'items' => $items],
+        write_atomic(SITE_DIR . "/feeds/public/$name.json", json_encode(['generatedAt' => date('c'), 'exclusive' => $exclusive, 'items' => $items],
             JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE));
     }
 }
@@ -203,5 +203,49 @@ function rebuild_user_feeds(int ...$userIds): bool
     } catch (Throwable $error) {
         log_error('Фиды: ' . $error->getMessage());
         return false;
+    }
+}
+
+/**
+ * Разовое обновление после смены формата или папки фидов: переносит lk/feeds/ в feeds/ и перестраивает JSON.
+ * Старые JSON удаляются только после успешной перестройки; при ошибке повторит следующий запрос.
+ */
+function upgrade_feeds(): void
+{
+    if (setting('public_format') === '3') return;
+    $lock = @fopen(LK_DIR . '/data/upgrade.lock', 'c');
+    if (!$lock || !flock($lock, LOCK_EX)) return;
+    try {
+        if (setting('public_format') === '3') return;
+        move_old_feeds(LK_DIR . '/feeds', SITE_DIR . '/feeds');
+        rebuild_public_catalogs();
+        foreach (q('SELECT id FROM users')->fetchAll() as $u) rebuild_user_feed((int) $u['id']);
+        foreach (glob(LK_DIR . '/feeds/public/*.json') ?: [] as $file) @unlink($file);
+        q("INSERT INTO settings (name, value) VALUES ('public_format', '3') ON CONFLICT(name) DO UPDATE SET value = excluded.value");
+    } catch (Throwable $error) {
+        log_error('Перенос фидов: ' . $error->getMessage());
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
+}
+
+/** Переносит фото и персональные фиды; заглушки index.html и публичные JSON остаются */
+function move_old_feeds(string $from, string $to): void
+{
+    foreach (glob("$from/*", GLOB_ONLYDIR) ?: [] as $dir) {
+        if (basename($dir) === 'public') continue;
+        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+        foreach ($files as $file) {
+            if ($file->isDir()) {
+                @rmdir($file->getPathname());
+                continue;
+            }
+            $target = $to . substr($file->getPathname(), strlen($from));
+            is_dir(dirname($target)) || mkdir(dirname($target), 0755, true);
+            if (is_file($target)) @unlink($file->getPathname());
+            elseif (!rename($file->getPathname(), $target)) throw new RuntimeException("не перенесён $target");
+        }
+        @rmdir($dir);
     }
 }
