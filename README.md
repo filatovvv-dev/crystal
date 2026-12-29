@@ -45,6 +45,7 @@ robots.txt, sitemap.xml
 
 ## Бэклог
 
+- Фиды ЦИАН: сейчас генерируется только фид Яндекса.
 - MAX-бот отложен до получения токена; API MAX с [1gb.ru](https://1gb.ru/) доступен ([botapi.max.ru](https://botapi.max.ru/),
   [platform-api.max.ru](https://platform-api.max.ru/)) — при получении токена поднять PHP-бота на [1gb.ru](https://1gb.ru/)
   (polling по cron или webhook после HTTPS).
