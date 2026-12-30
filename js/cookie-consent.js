@@ -27,7 +27,8 @@
         var domains = [""].concat(parts.map(function (_, i) { return "; domain=." + parts.slice(i).join("."); }));
         document.cookie.split(";").forEach(function (pair) {
             var name = pair.split("=")[0].trim();
-            if (name.indexOf("_ym") !== 0) return;
+            // cookie самих доменов Яндекса (там же обычно yandexuid и yuidss) из скрипта сайта удалить нельзя
+            if (name.indexOf("_ym") !== 0 && name !== "yandexuid" && name !== "yuidss") return;
             domains.forEach(function (domain) { document.cookie = name + "=; max-age=0; path=/" + domain; });
         });
         try {
