@@ -39,7 +39,7 @@
     }
 
     document.getElementById("calculatorAccept").addEventListener("click", function () {
-        window.kristallConsent.set("accepted");
+        window.kristallConsent.open();
     });
     document.addEventListener("kristall:consent", function (e) {
         if (!e.detail.saved) { saveError.hidden = false; return; }
