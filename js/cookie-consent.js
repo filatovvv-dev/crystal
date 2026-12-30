@@ -2,7 +2,7 @@
    При изменении политики увеличьте VERSION: выбор спросят заново. */
 (function () {
     "use strict";
-    var KEY = "kristall_cookie_consent", VERSION = "1";
+    var KEY = "kristall_cookie_consent", VERSION = "2";
     var privacyUrl = new URL("../privacy.html", document.currentScript.src).href;
     var banner = null;
 

@@ -39,7 +39,7 @@ robots.txt, sitemap.xml
 - [ ] Заменить тестовый домен на боевой:
       `grep -rl 'kristall-z6a.1gb.ru' --include=*.html --include=sitemap.xml --include=robots.txt --include=main.js --exclude-dir=lk . | xargs sed -i 's#http://kristall-z6a.1gb.ru#https://xn----7sbbuleidhae5chhp2t.xn--p1ai#g'`
 - [ ] Проверить, что `grep -rn 'kristall-z6a' --exclude-dir=lk --exclude=README.md .` ничего не находит.
-- [ ] `privacy.html`: в тексте политики всё ещё назван `https://kristall-karelia.ru` — заменить на боевой адрес (согласовать с юристом).
+- [ ] `privacy.html`: политика (редакция от 29.12.2026) уже называет боевой домен.
 - [ ] `site_url` в `lk/config.local.php`, затем обновить фиды.
 - [ ] 301 с `www.кристалл-карелия.рф` на `кристалл-карелия.рф` и с `kristall-karelia.ru` на новый домен (в `.htaccess` сейчас только правило для тестового www).
 - [ ] 301 `http → https`, после проверки — HSTS. Сейчас хостинг отвечает на https редиректом 302 на http.
