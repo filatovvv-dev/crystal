@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="utf-16"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="feed">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element fixed="2" name="feed_version" type="xs:integer" />
+        <xs:element minOccurs="1" maxOccurs="unbounded" name="object">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element fixed="officeRent" name="Category" type="xs:string" />
+              <xs:element minOccurs="0" name="Auction">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="0" name="Bet" type="xs:double" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="AuctionPerClick">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="0" name="Bet" type="xs:integer" />
+                    <xs:element minOccurs="0" name="DailyLimit" type="xs:integer" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="1" name="ExternalId" type="xs:string" />
+              <xs:element minOccurs="1" name="Description" type="xs:string" />
+              <xs:element minOccurs="1" name="Address" type="xs:string" />
+              <xs:element minOccurs="0" name="Coordinates">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="0" name="Lat" type="xs:double" />
+                    <xs:element minOccurs="0" name="Lng" type="xs:double" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="CadastralNumber" type="xs:string" />
+              <xs:element minOccurs="1" name="Phones">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="1" maxOccurs="unbounded" name="PhoneSchema">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="1" name="CountryCode" type="xs:string" />
+                          <xs:element minOccurs="1" name="Number" type="xs:string" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="Highways">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="1" maxOccurs="unbounded" name="HighwayInfoSchema">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="0" name="Id" type="xs:integer" />
+                          <xs:element minOccurs="0" name="Distance" type="xs:double" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="Undergrounds">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="1" maxOccurs="unbounded" name="UndergroundInfoSchema">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="0" name="Id" type="xs:integer" />
+                          <xs:element minOccurs="0" name="Time" type="xs:integer" />
+                          <xs:element minOccurs="0" name="TransportType">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:enumeration value="transport" />
+                                <xs:enumeration value="walk" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="1" name="TotalArea" type="xs:double" />
+              <xs:element minOccurs="1" name="FloorNumber" type="xs:integer" />
+              <xs:element minOccurs="0" name="ConditionType">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="cosmeticRepairsRequired" />
+                    <xs:enumeration value="finishing" />
+                    <xs:enumeration value="majorRepairsRequired" />
+                    <xs:enumeration value="office" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element minOccurs="1" name="JKSchema">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="1" name="Id" type="xs:integer" />
+                    <xs:element minOccurs="0" name="Name" type="xs:string" />
+                    <xs:element minOccurs="0" name="House">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="1" name="Id" type="xs:integer" />
+                          <xs:element minOccurs="0" name="Name" type="xs:string" />
+                          <xs:element minOccurs="0" name="Flat">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element minOccurs="0" name="FlatNumber" type="xs:integer" />
+                                <xs:element minOccurs="0" name="SectionNumber" type="xs:string" />
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="SubAgent">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="1" name="Email" type="xs:string" />
+                    <xs:element minOccurs="0" name="Phone" type="xs:string" />
+                    <xs:element minOccurs="0" name="FirstName" type="xs:string" />
+                    <xs:element minOccurs="0" name="LastName" type="xs:string" />
+                    <xs:element minOccurs="0" name="AvatarUrl" type="xs:string" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="IsOccupied" type="xs:boolean" />
+              <xs:element minOccurs="0" name="Layout">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="cabinet" />
+                    <xs:enumeration value="mixed" />
+                    <xs:enumeration value="openSpace" />
+                    <xs:enumeration value="corridorplan" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element minOccurs="0" name="FurniturePresence">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:enumeration value="no" />
+                    <xs:enumeration value="yes" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element minOccurs="0" name="LayoutPhoto">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="0" name="FullUrl" type="xs:string" />
+                    <xs:element minOccurs="0" name="IsDefault" type="xs:boolean" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="Photos">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="1" maxOccurs="unbounded" name="PhotoSchema">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="0" name="FullUrl" type="xs:string" />
+                          <xs:element minOccurs="0" name="IsDefault" type="xs:boolean" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="CollateralObjectSchema">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="0" name="NeedHidePhones" type="xs:boolean" />
+                    <xs:element minOccurs="0" name="LotUrl" type="xs:string" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="AvailableFrom" type="xs:string" />
+              <xs:element minOccurs="0" name="IsLegalAddressProvided" type="xs:boolean" />
+              <xs:element minOccurs="0" name="WaterPipesCount" type="xs:integer" />
+              <xs:element minOccurs="0" name="TaxNumber" type="xs:integer" />
+              <xs:element minOccurs="0" name="IsInHiddenBase" type="xs:boolean" />
+              <xs:element minOccurs="0" name="BusinessShoppingCenter">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="0" name="Id" type="xs:integer" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="Videos">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="1" maxOccurs="unbounded" name="VideoSchema">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="0" name="Url" type="xs:string" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="Title" type="xs:string" />
+              <xs:element minOccurs="0" name="ObjectTour">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="0" name="FullUrl" type="xs:string" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="1" name="Building">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="0" name="Name" type="xs:string" />
+                    <xs:element minOccurs="1" name="FloorsCount" type="xs:integer" />
+                    <xs:element minOccurs="0" name="BuildYear" type="xs:integer" />
+                    <xs:element minOccurs="0" name="MaterialType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="block" />
+                          <xs:enumeration value="boards" />
+                          <xs:enumeration value="brick" />
+                          <xs:enumeration value="monolith" />
+                          <xs:enumeration value="monolithBrick" />
+                          <xs:enumeration value="old" />
+                          <xs:enumeration value="panel" />
+                          <xs:enumeration value="stalin" />
+                          <xs:enumeration value="wood" />
+                          <xs:enumeration value="wireframe" />
+                          <xs:enumeration value="aerocreteBlock" />
+                          <xs:enumeration value="gasSilicateBlock" />
+                          <xs:enumeration value="foamConcreteBlock" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="1" name="TotalArea" type="xs:double" />
+                    <xs:element minOccurs="0" name="HeatingType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="autonomous" />
+                          <xs:enumeration value="central" />
+                          <xs:enumeration value="no" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="CeilingHeight" type="xs:double" />
+                    <xs:element minOccurs="0" name="Parking">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="0" name="Type">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:enumeration value="ground" />
+                                <xs:enumeration value="multilevel" />
+                                <xs:enumeration value="roof" />
+                                <xs:enumeration value="underground" />
+                                <xs:enumeration value="open" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element minOccurs="0" name="PlacesCount" type="xs:integer" />
+                          <xs:element minOccurs="0" name="PriceMonthly" type="xs:double" />
+                          <xs:element minOccurs="0" name="Currency">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:enumeration value="eur" />
+                                <xs:enumeration value="rur" />
+                                <xs:enumeration value="usd" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element minOccurs="0" name="IsFree" type="xs:boolean" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="Type">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="administrativeBuilding" />
+                          <xs:enumeration value="businessCenter" />
+                          <xs:enumeration value="businessCenter2" />
+                          <xs:enumeration value="businessPark" />
+                          <xs:enumeration value="businessQuarter" />
+                          <xs:enumeration value="free" />
+                          <xs:enumeration value="industrialComplex" />
+                          <xs:enumeration value="industrialPark" />
+                          <xs:enumeration value="industrialSite" />
+                          <xs:enumeration value="industrialWarehouseComplex" />
+                          <xs:enumeration value="logisticsCenter" />
+                          <xs:enumeration value="logisticsComplex" />
+                          <xs:enumeration value="mansion" />
+                          <xs:enumeration value="manufactureBuilding" />
+                          <xs:enumeration value="manufacturingFacility" />
+                          <xs:enumeration value="modular" />
+                          <xs:enumeration value="multifunctionalComplex" />
+                          <xs:enumeration value="officeAndHotelComplex" />
+                          <xs:enumeration value="officeAndResidentialComplex" />
+                          <xs:enumeration value="officeAndWarehouse" />
+                          <xs:enumeration value="officeAndWarehouseComplex" />
+                          <xs:enumeration value="officeBuilding" />
+                          <xs:enumeration value="officeIndustrialComplex" />
+                          <xs:enumeration value="old" />
+                          <xs:enumeration value="other" />
+                          <xs:enumeration value="outlet" />
+                          <xs:enumeration value="propertyComplex" />
+                          <xs:enumeration value="residentialComplex" />
+                          <xs:enumeration value="residentialHouse" />
+                          <xs:enumeration value="shoppingAndBusinessComplex" />
+                          <xs:enumeration value="shoppingAndCommunityCenter" />
+                          <xs:enumeration value="shoppingAndEntertainmentCenter" />
+                          <xs:enumeration value="shoppingCenter" />
+                          <xs:enumeration value="specializedShoppingCenter" />
+                          <xs:enumeration value="standaloneBuilding" />
+                          <xs:enumeration value="technopark" />
+                          <xs:enumeration value="tradingOfficeComplex" />
+                          <xs:enumeration value="warehouse" />
+                          <xs:enumeration value="warehouseComplex" />
+                          <xs:enumeration value="officeQuarter" />
+                          <xs:enumeration value="officeCenter" />
+                          <xs:enumeration value="businessQuarter2" />
+                          <xs:enumeration value="businessHouse" />
+                          <xs:enumeration value="tradingHouse" />
+                          <xs:enumeration value="officeComplex" />
+                          <xs:enumeration value="tradeAndExhibitionComplex" />
+                          <xs:enumeration value="shoppingComplex" />
+                          <xs:enumeration value="shoppingAndWarehouseComplex" />
+                          <xs:enumeration value="logisticsPark" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="ClassType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="a" />
+                          <xs:enumeration value="aPlus" />
+                          <xs:enumeration value="b" />
+                          <xs:enumeration value="bMinus" />
+                          <xs:enumeration value="bPlus" />
+                          <xs:enumeration value="c" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="Developer" type="xs:string" />
+                    <xs:element minOccurs="0" name="ManagementCompany" type="xs:string" />
+                    <xs:element minOccurs="0" name="VentilationType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="forced" />
+                          <xs:enumeration value="natural" />
+                          <xs:enumeration value="no" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="ConditioningType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="central" />
+                          <xs:enumeration value="local" />
+                          <xs:enumeration value="no" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="ExtinguishingSystemType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="alarm" />
+                          <xs:enumeration value="gas" />
+                          <xs:enumeration value="hydrant" />
+                          <xs:enumeration value="no" />
+                          <xs:enumeration value="powder" />
+                          <xs:enumeration value="sprinkler" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="StatusType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="operational" />
+                          <xs:enumeration value="project" />
+                          <xs:enumeration value="underConstruction" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="AccessType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="free" />
+                          <xs:enumeration value="passSystem" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="Infrastructure">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="0" name="HasCarWash" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasBuffet" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasCarService" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasCanteen" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasCentralReception" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasHotel" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasAtm" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasExhibitionAndWarehouseComplex" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasPharmacy" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasBankDepartment" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasCinema" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasCafe" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasMedicalCenter" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasBeautyShop" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasStudio" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasNotaryOffice" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasPool" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasClothesStudio" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasWarehouse" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasPark" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasRestaurant" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasFitnessCentre" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasSupermarket" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasMinimarket" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasShoppingArea" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="HasConferenceRoom" type="xs:boolean" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="1" name="Land">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="1" name="Area" type="xs:double" />
+                    <xs:element minOccurs="1" name="AreaUnitType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="hectare" />
+                          <xs:enumeration value="sotka" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="Type">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="owned" />
+                          <xs:enumeration value="rent" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="RentByPartsDescription" type="xs:string" />
+              <xs:element minOccurs="0" name="MultiListingSlots">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="1" maxOccurs="unbounded" name="CommercialMultiListingSlotSchema">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="1" name="Area" type="xs:double" />
+                          <xs:element minOccurs="1" name="Price" type="xs:double" />
+                          <xs:element minOccurs="1" name="FloorFrom" type="xs:integer" />
+                          <xs:element minOccurs="0" name="FloorTo" type="xs:integer" />
+                          <xs:element minOccurs="1" name="PriceType">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:enumeration value="all" />
+                                <xs:enumeration value="squareMeter" />
+                                <xs:enumeration value="sotka" />
+                                <xs:enumeration value="hectare" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element minOccurs="1" name="PaymentPeriod">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:enumeration value="annual" />
+                                <xs:enumeration value="monthly" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element minOccurs="0" name="Photos">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element minOccurs="1" maxOccurs="unbounded" name="CommercialMultiListingSlotPhotoSchema">
+                                  <xs:complexType>
+                                    <xs:sequence>
+                                      <xs:element minOccurs="0" name="Url" type="xs:string" />
+                                    </xs:sequence>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="PublishTerms">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="0" name="Terms">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="1" maxOccurs="unbounded" name="PublishTermSchema">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element minOccurs="0" name="IgnoreServicePackages" type="xs:boolean" />
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="PromotionType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="noPromotion" />
+                          <xs:enumeration value="standard" />
+                          <xs:enumeration value="premium" />
+                          <xs:enumeration value="top" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="0" name="ExtraData">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="0" name="HomeOwnerName" type="xs:string" />
+                    <xs:element minOccurs="0" name="HomeOwnerPhone" type="xs:string" />
+                    <xs:element minOccurs="0" name="ExactAddress" type="xs:string" />
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element minOccurs="1" name="BargainTerms">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element minOccurs="1" name="Price" type="xs:double" />
+                    <xs:element minOccurs="0" name="PriceType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="all" />
+                          <xs:enumeration value="squareMeter" />
+                          <xs:enumeration value="sotka" />
+                          <xs:enumeration value="hectare" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" default="rur" name="Currency">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="eur" />
+                          <xs:enumeration value="rur" />
+                          <xs:enumeration value="usd" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="PaymentPeriod">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="annual" />
+                          <xs:enumeration value="monthly" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="1" default="included" name="VatType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="included" />
+                          <xs:enumeration value="usn" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="Tax">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="1" name="Type">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:enumeration value="vat" />
+                                <xs:enumeration value="noTax" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element minOccurs="0" name="Rate" type="xs:double" />
+                          <xs:element minOccurs="0" name="IncludedInPrice" type="xs:boolean" />
+                          <xs:element minOccurs="0" name="VatPrice" type="xs:double" />
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="LeaseType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="direct" />
+                          <xs:enumeration value="sublease" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="IncludedOptions">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="1" maxOccurs="unbounded" name="IncludedOptionsEnum">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:enumeration value="operationalCosts" />
+                                <xs:enumeration value="utilityCharges" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="LeaseTermType">
+                      <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                          <xs:enumeration value="fewMonths" />
+                          <xs:enumeration value="longTerm" />
+                        </xs:restriction>
+                      </xs:simpleType>
+                    </xs:element>
+                    <xs:element minOccurs="0" name="MinLeaseTerm" type="xs:integer" />
+                    <xs:element minOccurs="0" name="PrepayMonths" type="xs:integer" />
+                    <xs:element minOccurs="0" name="HasGracePeriod" type="xs:boolean" />
+                    <xs:element minOccurs="0" name="ClientFee" type="xs:integer" />
+                    <xs:element minOccurs="0" name="SecurityDeposit" type="xs:integer" />
+                    <xs:element minOccurs="0" name="AgentFee" type="xs:integer" />
+                    <xs:element minOccurs="0" name="AgentBonus">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element minOccurs="1" name="Value" type="xs:double" />
+                          <xs:element minOccurs="0" name="PaymentType">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:enumeration value="percent" />
+                                <xs:enumeration value="fixed" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                          <xs:element minOccurs="0" name="Currency">
+                            <xs:simpleType>
+                              <xs:restriction base="xs:string">
+                                <xs:enumeration value="eur" />
+                                <xs:enumeration value="rur" />
+                                <xs:enumeration value="usd" />
+                              </xs:restriction>
+                            </xs:simpleType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
