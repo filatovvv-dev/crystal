@@ -107,22 +107,25 @@
                     <li><a href="../#contacts">Карты и контакты специалистов</a></li>
                 </ul>
             </div>
-            <form class="form" id="leadForm" data-topic="Консультация" novalidate>
+            <form class="form" id="leadForm" data-topic="Консультация" method="post" action="../api/lead.php">
+                <input type="hidden" name="kind" value="sale">
+                <input type="hidden" name="topic" value="Консультация">
+                <input type="hidden" name="elapsed" value="">
                 <h3>Получите консультацию по продаже недвижимости</h3>
                 <p class="form__lead">Оставьте контакт — мы свяжемся с вами и уточним детали вашей задачи.</p>
                 <div class="form__group">
                     <label for="fName">Ваше имя *</label>
-                    <input type="text" id="fName" autocomplete="name" required aria-describedby="eName">
+                    <input type="text" id="fName" name="name" minlength="2" maxlength="100" autocomplete="name" required aria-describedby="eName">
                     <span class="form__error" id="eName">Укажите имя: не менее двух букв</span>
                 </div>
                 <div class="form__group">
                     <label for="fContact">Телефон, e-mail или ник в Telegram *</label>
-                    <input type="text" id="fContact" required aria-describedby="eContact">
+                    <input type="text" id="fContact" name="contact" maxlength="100" required aria-describedby="eContact">
                     <span class="form__error" id="eContact">Укажите, как с вами связаться</span>
                 </div>
                 <div class="form__group">
                     <label for="fType">Что планируете продать?</label>
-                    <select id="fType">
+                    <select id="fType" name="type">
                         <option value="">Не выбрано</option>
                         <option>Квартира</option>
                         <option>Дом</option>
@@ -134,22 +137,23 @@
                 </div>
                 <div class="form__group">
                     <label for="fMsg">Комментарий (без паспортных данных)</label>
-                    <textarea id="fMsg" rows="3"></textarea>
+                    <textarea id="fMsg" name="message" maxlength="2000" rows="3"></textarea>
                 </div>
                 <div class="form__trap" aria-hidden="true">
-                    <label>Не заполняйте это поле <input type="text" id="fTrap" tabindex="-1" autocomplete="off"></label>
+                    <label>Не заполняйте это поле <input type="text" id="fTrap" name="hp_field" tabindex="-1" autocomplete="off"></label>
                 </div>
                 <div class="form__group">
-                    <label class="form__agree"><input type="checkbox" id="fAgree" required aria-describedby="eAgree">
+                    <label class="form__agree"><input type="checkbox" id="fAgree" name="agree" value="1" required aria-describedby="eAgree">
                         <span>Даю согласие на обработку персональных данных на условиях <a href="../privacy.html">Политики</a> *</span></label>
                     <span class="form__error" id="eAgree">Отметьте согласие: без него мы не можем принять заявку</span>
                 </div>
                 <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
-                <p class="form__hint">Откроется ваша почтовая программа с готовым письмом — останется нажать «Отправить».</p>
-                <p class="form__alert" id="formAlert" role="alert" hidden></p>
+                <div class="form__alert" id="formAlert" role="alert" hidden>
+                    <p id="formAlertText"></p>
+                    <p>Позвоните <a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a> или напишите на <a href="mailto:mail@kristall-karelia.ru">mail@kristall-karelia.ru</a>.</p>
+                </div>
                 <div class="form__result" id="formResult" role="status" hidden>
-                    <p><strong>Письмо подготовлено.</strong> Нажмите «Отправить» в почтовой программе — без этого заявка не дойдёт. Если программа не открылась, скопируйте текст и отправьте на <a href="mailto:mail@kristall-karelia.ru">mail@kristall-karelia.ru</a> или позвоните <a href="tel:+78142555000">+7&nbsp;8142&nbsp;555-000</a>.</p>
-                    <button type="button" class="link-btn" id="copyLetter">Скопировать текст</button>
+                    <p><strong>Спасибо, заявка отправлена.</strong> Мы свяжемся с вами.</p>
                 </div>
             </form>
         </div>
@@ -211,7 +215,7 @@
         <a href="../privacy.html">Политика обработки персональных данных</a>
     </div>
 </footer>
-<script defer src="../js/main.js?v=1"></script>
+<script defer src="../js/main.js?v=2"></script>
 <script defer src="../js/cookie-consent.js?v=4"></script>
 <script defer src="../js/theme.js?v=1"></script>
 <script defer src="../js/phones.js?v=1"></script>

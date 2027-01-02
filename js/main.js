@@ -2,7 +2,6 @@
 (function () {
     "use strict";
 
-    const EMAIL = "mail@kristall-karelia.ru";
     const MIN_FILL_MS = 3000;
     const $ = id => document.getElementById(id);
 
@@ -20,17 +19,21 @@
 
     $("year").textContent = new Date().getFullYear();
 
-    /* ---------- Форма заявки (письмо из почтовой программы посетителя) ---------- */
+    /* ---------- Форма заявки: отправка на api/lead.php (без JavaScript — обычным POST) ---------- */
     const form = $("leadForm");
     const defaultTopic = (form && form.dataset.topic) || "Консультация";
 
     if (form) {
         const result = $("formResult");
-        let letter = "";
+        const alertBox = $("formAlert");
+        const button = form.querySelector("button[type=submit]");
+        const buttonText = button.textContent;
+        let sending = false;
+        // свои сообщения об ошибках вместо браузерных (без JavaScript остаются браузерные)
+        form.noValidate = true;
         document.querySelectorAll('a[href="#contact"]').forEach(a =>
             a.addEventListener("click", () => { form.dataset.topic = a.dataset.topic || defaultTopic; }));
 
-        const alertBox = $("formAlert");
         function check(input, error) {
             const group = input.closest(".form__group");
             group.classList.toggle("has-error", Boolean(error));
@@ -47,51 +50,51 @@
             return value.replace(/\D/g, "").length >= 10 ? "" : "В номере телефона должно быть не менее 10 цифр";
         }
 
-        function stop(message) {
-            alertBox.textContent = message;
+        function fail(message) {
+            $("formAlertText").textContent = message;
             alertBox.hidden = false;
+        }
+
+        function busy(state) {
+            sending = state;
+            button.disabled = state;
+            button.textContent = state ? "Отправляем…" : buttonText;
         }
 
         form.addEventListener("submit", e => {
             e.preventDefault();
+            if (sending) return;
             alertBox.hidden = true;
             result.hidden = true;
             const name = $("fName"), contact = $("fContact"), agree = $("fAgree");
-            const value = contact.value.trim();
             const invalid = [
                 [name, name.value.trim().length >= 2 ? "" : "Укажите имя: не менее двух букв"],
-                [contact, contactError(value)],
+                [contact, contactError(contact.value.trim())],
                 [agree, agree.checked ? "" : "Отметьте согласие: без него мы не можем принять заявку"]
             ].filter(([input, error]) => !check(input, error));
             if (invalid.length) { invalid[0][0].focus(); return; }
+            if (performance.now() < MIN_FILL_MS) return fail("Форма заполнена слишком быстро. Подождите пару секунд и нажмите кнопку ещё раз.");
 
-            /* Защита от автоматического заполнения: скрытое поле и минимальная задержка */
-            if ($("fTrap").value) return stop("Заполнено служебное поле. Обновите страницу или позвоните нам: +7 8142 555-000.");
-            if (performance.now() < MIN_FILL_MS) return stop("Форма заполнена слишком быстро. Подождите пару секунд и нажмите кнопку ещё раз.");
-
-            const topic = form.dataset.topic || defaultTopic;
-            const subject = "Заявка с сайта: " + topic;
-            letter = [
-                "Имя: " + name.value.trim(),
-                "Связаться: " + value,
-                "Тема: " + topic,
-                ($("fType").dataset.letter || "Что планирую продать") + ": " + ($("fType").value || "не указано"),
-                "Комментарий: " + ($("fMsg").value.trim() || "—"),
-                "",
-                "Даю согласие на обработку персональных данных (http://kristall-z6a.1gb.ru/privacy.html)."
-            ].join("\n");
-
-            result.hidden = false;
-            window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(letter)}`;
+            form.elements.topic.value = form.dataset.topic || defaultTopic;
+            form.elements.elapsed.value = Math.round(performance.now());
+            busy(true);
+            const abort = new AbortController();
+            const timer = setTimeout(() => abort.abort(), 40000);
+            fetch(form.getAttribute("action"), {
+                method: "POST",
+                headers: { Accept: "application/json" },
+                body: new URLSearchParams(new FormData(form)),
+                signal: abort.signal
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.ok) return fail(data.error || "Не удалось отправить заявку.");
+                    form.reset();
+                    result.hidden = false;
+                })
+                .catch(() => fail("Не удалось отправить заявку. Проверьте связь и попробуйте ещё раз."))
+                .finally(() => { clearTimeout(timer); busy(false); });
         });
         form.addEventListener("input", () => { result.hidden = true; alertBox.hidden = true; });
-
-        $("copyLetter").addEventListener("click", e => {
-            const done = text => { e.target.textContent = text; };
-            if (!navigator.clipboard) return done("Не удалось скопировать");
-            navigator.clipboard.writeText(letter).then(
-                () => done("Текст скопирован"),
-                () => done("Не удалось скопировать"));
-        });
     }
 })();
