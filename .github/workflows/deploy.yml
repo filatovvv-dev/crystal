@@ -14,7 +14,7 @@ jobs:
       - name: Deploy via rsync over SSH
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: -avzr --exclude='.git/' --exclude='.github/' --exclude='lk/config.local.php' --exclude='lk/data/' --exclude='feeds/' --exclude='.htaccess'
+          switches: -avzr --exclude='.git/' --exclude='.github/' --exclude='lk/config.local.php' --exclude='lk/data/' --exclude='lk/.user.ini' --exclude='feeds/' --exclude='.htaccess' --exclude='docs/' --exclude='README.md' --exclude='.gitignore'
           path: ./
           remote_path: /home/virtwww/w_kristall-c8d_2cad2460/http/
           remote_host: ${{ secrets.SSH_HOST }}
