@@ -14,18 +14,10 @@ jobs:
       - name: Deploy via rsync over SSH
         uses: burnett01/rsync-deployments@7.0.1
         with:
-          switches: -avzr
+          switches: -avzr --exclude='.git/' --exclude='.github/' --exclude='lk/config.local.php' --exclude='lk/data/' --exclude='feeds/' --exclude='.htaccess'
           path: ./
-          remote_path: /home/virtwww/w_kristall-z6a_5ec26ec3/http/
+          remote_path: /home/virtwww/w_kristall-c8d_2cad2460/http/
           remote_host: ${{ secrets.SSH_HOST }}
           remote_user: ${{ secrets.SSH_USER }}
           remote_key: ${{ secrets.SSH_PRIVATE_KEY }}
           remote_port: ${{ secrets.SSH_PORT || 22 }}
-          # Исключаем файлы и папки, которые нельзя перезаписывать
-          exclude: |
-            .git/
-            .github/
-            lk/config.local.php
-            lk/data/
-            feeds/
-            .htaccess
